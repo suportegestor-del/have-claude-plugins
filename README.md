@@ -17,7 +17,7 @@ O admin da organização adiciona este repositório como fonte de plugins da org
 
 ### Claude Code
 ```
-/plugin marketplace add <org-github>/have-claude-plugins
+/plugin marketplace add suportegestor-del/have-claude-plugins
 /plugin install have-consultor@have
 ```
 Na primeira consulta, rode `/mcp` e autentique o servidor `have-gestor`.
