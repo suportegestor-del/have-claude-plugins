@@ -1,9 +1,26 @@
 {
   "name": "have-consultor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Agentes de análise da Have sobre o Have Gestor: vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil, orquestrador de diagnóstico e resumo executivo, com gráficos no padrão visual Have.",
   "author": {
-    "name": "Have Grupo"
+    "name": "Have Grupo",
+    "url": "https://github.com/suportegestor-del/have-claude-plugins"
   },
-  "keywords": ["have", "gestor", "consultoria", "margem", "fluxo-de-caixa", "compras", "estoque", "sop", "resumo-executivo"]
+  "keywords": [
+    "have",
+    "gestor",
+    "consultoria",
+    "margem",
+    "fluxo-de-caixa",
+    "compras",
+    "estoque",
+    "sop",
+    "resumo-executivo"
+  ],
+  "displayName": "Have Consultor",
+  "homepage": "https://github.com/suportegestor-del/have-claude-plugins",
+  "repository": "https://github.com/suportegestor-del/have-claude-plugins",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/suportegestor-del/have-claude-plugins/blob/main/PRIVACY.md"
 }

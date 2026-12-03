@@ -1,0 +1,45 @@
+# Have Consultor
+
+Agentes de análise para **clientes e consultores do Have Gestor**, a plataforma de gestão de estoque, vendas, compras e finanças da Have. O plugin transforma perguntas em linguagem natural em análises com os mesmos números das telas do Have Gestor e fecha com um resumo executivo e um plano de ação em reais.
+
+## O que faz
+- **Diagnóstico completo** da empresa: vendas, margem, estoque, compras, fluxo de caixa, S&OP (previsão × realizado) e contábil, com o cruzamento entre as áreas (por exemplo: as compras sugeridas cabem no caixa? o canal que mais cresce dá margem?).
+- **Agentes por área**: vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil e resumo executivo.
+- **Skills** com o dicionário de dados e as regras de cálculo do Have Gestor, padrão de gráficos e modelo de relatório/apresentação.
+- **Comandos** (Claude Code): `/have-consultor:diagnostico`, `:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:sop`, `:contabil`, `:resumo`.
+
+## Requisitos
+É preciso ter um **usuário ativo no Have Gestor** com perfil admin, gestor, consultor ou have. Sem esse login o plugin não acessa dado nenhum.
+
+## Como instalar
+- **Claude (web e app):** procure "Have Consultor" em Personalizar → Plugins e clique em Instalar.
+- **Claude Code:**
+  ```
+  /plugin install have-consultor --marketplace suportegestor-del/have-claude-plugins
+  ```
+
+## Como conectar
+1. Instale o plugin.
+2. Na página do plugin, em **Conectores**, clique em **Conectar** no conector **have-gestor**.
+3. Faça login com o seu usuário do Have Gestor e autorize. A empresa do login é a empresa analisada.
+4. Para analisar outra empresa, adicione outro conector com a mesma URL e faça login como a outra empresa.
+
+## Exemplos
+- "Faz um diagnóstico de novembro."
+- "Onde estou perdendo margem no Mercado Livre?"
+- "O que preciso comprar esta semana e isso cabe no caixa?"
+- "Monta um resumo executivo de uma página para a reunião com o dono."
+
+## Dados e segurança
+- O conector **have-gestor** (`https://have-gestor-api-suportegestor-3031.vercel.app/mcp`) é operado pela Have, usa OAuth com o login do Have Gestor e é **somente leitura**: as consultas de escrita são bloqueadas no banco, com limite de 500 linhas e 30 segundos por consulta.
+- Cada conexão vê somente a empresa do usuário que fez login. O administrador da empresa pode ver e revogar conexões no Have Gestor (Configurações → Conectar IA), e toda consulta fica registrada em log de auditoria.
+- O plugin não guarda dados, não envia dados para outros serviços além do conector declarado e não executa código local. Skills, agentes e comandos são apenas instruções em texto.
+
+## Suporte
+Abra uma issue em https://github.com/suportegestor-del/have-claude-plugins/issues ou fale com o seu consultor Have.
+
+---
+
+**English summary.** Have Consultor gives Have Gestor customers and consultants analysis agents (sales, margin, cash flow, purchasing, inventory, S&OP, accounting) plus an orchestrated diagnosis and an executive summary. It connects to the read-only, OAuth-protected Have Gestor connector and requires an active Have Gestor account; each connection only sees the company of the signed-in user.
+
+Licença: proprietária, veja [LICENSE](LICENSE).

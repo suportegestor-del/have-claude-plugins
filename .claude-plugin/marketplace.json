@@ -11,7 +11,7 @@
       "name": "have-consultor",
       "source": "./plugins/have-consultor",
       "description": "Agentes de vendas, margem, fluxo de caixa, compras, estoque, S&OP e contábil sobre o Have Gestor, com orquestrador de diagnóstico e resumo executivo.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "analytics"
     }
   ]
