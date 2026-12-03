@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "have-gestor": {
+      "type": "http",
+      "url": "https://have-gestor-api-suportegestor-3031.vercel.app/mcp"
+    }
+  }
+}
