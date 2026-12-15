@@ -24,6 +24,17 @@ Agentes de análise para **clientes e consultores do Have Gestor**, a plataforma
 3. Faça login com o seu usuário do Have Gestor e autorize. A empresa do login é a empresa analisada.
 4. Para analisar outra empresa, adicione outro conector com a mesma URL e faça login como a outra empresa.
 
+## Rotina automática no Claude Duet (dono, consultores e contadores)
+A skill `have-rotina-diaria` roda sozinha todo dia: lê a agenda, acha as reuniões com clientes do Have Gestor, prepara cada uma (3 números, 1 alerta, 2 perguntas) e manda um painel que se lê em 10 segundos. Ao longo do dia, só avisa quando um cliente passa dos limites. Configuração, uma vez por pessoa:
+1. No Claude Duet, instale o plugin **Have Consultor**.
+2. Conecte a **agenda** (Google Agenda ou Outlook) e o conector **have-gestor**, com o login que enxerga os clientes da pessoa.
+3. Em **Agendados**, crie duas tarefas:
+   - Todo dia útil às 7h: `Rode a rotina diária Have.`
+   - Todo dia útil, a cada 3 horas, das 10h às 18h: `Rode a rotina diária Have em modo acompanhamento.`
+4. Para o Duet reconhecer o cliente, o nome da empresa precisa estar no título ou na descrição da reunião (ex.: "Reunião Lanzi").
+
+No Claude Code, o mesmo roda com `/have-consultor:rotina`.
+
 ## Exemplos
 - "Faz um diagnóstico de novembro."
 - "Onde estou perdendo margem no Mercado Livre?"

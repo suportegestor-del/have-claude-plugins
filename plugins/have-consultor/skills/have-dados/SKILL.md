@@ -12,7 +12,7 @@ O conector **have-gestor** dá acesso **somente leitura** ao banco de **uma** em
 2. Rode `listar_tabelas` uma vez. Nem toda empresa tem todas as tabelas: **tabela ausente ou vazia = "sem dado", nunca R$ 0**.
 3. Limites do MCP: máx. **500 linhas** e **30 s** por consulta. **Sempre agregue** (GROUP BY, SUM, COUNT) e filtre período. Nunca traga linhas cruas de `bd_vendas` (centenas de milhares de linhas).
 4. Moeda em **reais (BRL)**, não centavos (exceção: tabelas legadas `caixa_extrato`, em centavos). Datas de "hoje" em `America/Sao_Paulo`.
-5. Para outra empresa o consultor precisa de outro conector (login como a outra empresa). Nunca misture empresas na mesma análise.
+5. Se as ferramentas do conector tiverem o campo `empresa` (login que libera várias empresas), passe a empresa em toda chamada. Sem esse campo, o conector vê só a empresa do login, e para outra empresa é preciso outro conector. Nunca some nem misture empresas na mesma análise.
 
 ## Tabelas por domínio
 | Domínio | Tabelas principais |

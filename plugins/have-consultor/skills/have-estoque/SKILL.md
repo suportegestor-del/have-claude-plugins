@@ -16,6 +16,7 @@ Leia antes `have-dados`.
 ## Cuidado: estoque espelhado
 - `estoque_consolidado` e `estoque_snapshot_diario` têm uma linha por **SKU × origem × apelido**. Quando a empresa configura espelhamento, o motor já deduplica; mas se os totais por apelido saírem **quase idênticos**, mencione a possibilidade de o mesmo estoque físico aparecer em mais de uma unidade e peça ao consultor para confirmar antes de chamar tudo de "capital parado".
 - `ponto_pedido.estoque_atual` (estoque usado pelo motor de compras) pode ser menor que o consolidado: diga qual base usou.
+- **Kits sem cadastro:** se `sku_kits` está vazio e há SKUs do mesmo produto com quantidades proporcionais (avulso 24.385, "kit 2" 12.192), o mesmo estoque físico está contado em cada kit. Conte o físico uma vez (o item avulso), mostre o valor inflado à parte e recomende cadastrar os kits.
 - Origens como Descarte, Manutenção, Troca de Caixa não são estoque vendável: mostre à parte.
 
 ## Consultas
