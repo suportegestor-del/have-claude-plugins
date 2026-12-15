@@ -3,7 +3,7 @@
 Marketplace de plugins da Have. Hoje tem um plugin: **have-consultor**.
 
 ## O que vem no `have-consultor`
-- **Conector Have Gestor** (somente leitura). Na primeira vez o Claude pede login: entre com o seu usuário do Have. A empresa do login é a empresa analisada.
+- **Conector Have Gestor** (lê os dados sem alterá-los; só grava o texto das análises prontas, na tela Análises da IA). Na primeira vez o Claude pede login: entre com o seu usuário do Have. A empresa do login é a empresa analisada.
 - **Agentes**: vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil e resumo executivo.
 - **Orquestrador**: `/have-consultor:diagnostico [período] [foco]` roda os agentes em paralelo e fecha com o resumo executivo.
 - **Atalhos**: `/have-consultor:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:sop`, `:contabil`, `:resumo`.
@@ -38,7 +38,7 @@ O `have-consultor` funciona sem elas; com elas, exporta arquivos e gráficos mel
 - "Monta um one-pager para a reunião com o dono" → resumo executivo + apresentação.
 
 ## Segurança
-- O conector é **somente leitura** (escrita bloqueada no banco) e tem limite de 500 linhas / 30 s por consulta.
+- O conector não altera dados da empresa (escrita bloqueada no banco); a única gravação é o texto das análises, pela ferramenta `salvar_analise`, e tem limite de 500 linhas / 30 s por consulta.
 - Acesso só para perfis admin, gestor, consultor e have; o admin revoga conexões em **Configurações → Conectar IA** no Have.
 - Não salve dados de cliente em memória ou arquivos pessoais.
 

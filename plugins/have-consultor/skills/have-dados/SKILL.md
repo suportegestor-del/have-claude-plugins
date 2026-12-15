@@ -5,7 +5,7 @@ description: Dicionário de dados e regras gerais do banco de uma empresa no Hav
 
 # Have Gestor — dicionário de dados e regras gerais
 
-O conector **have-gestor** dá acesso **somente leitura** ao banco de **uma** empresa (a empresa é a do login feito no conector). Ferramentas: `listar_tabelas`, `descrever_tabela`, `consultar_sql`.
+O conector **have-gestor** dá acesso **de leitura** ao banco da empresa (a do login, ou as empresas liberadas nele). Ferramentas de dados: `listar_tabelas`, `descrever_tabela`, `consultar_sql`. Ferramentas de análises: `listar_analises` (análises salvas antes) e `salvar_analise` (guarda o texto de uma análise pronta no Have Gestor; só use quando a skill ou o usuário pedir).
 
 ## Antes de tudo
 1. Descubra a empresa: a primeira resposta do conector informa "Empresa conectada: X". Diga ao usuário qual empresa está analisando.

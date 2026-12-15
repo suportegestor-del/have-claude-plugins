@@ -8,7 +8,8 @@ O plugin **Have Consultor** é um conjunto de instruções em texto (skills, age
 ## Quais dados são acessados
 - Só há acesso a dados depois que a pessoa conecta o conector **have-gestor** e faz login com o próprio usuário do Have Gestor (OAuth). Sem login, nenhum dado é acessado.
 - Cada conexão vê **somente a empresa do usuário que fez login**, e somente para perfis autorizados (admin, gestor, consultor, have).
-- O acesso é **somente leitura**: vendas, estoque, compras, finanças e contabilidade da empresa, agregados conforme a pergunta. Colunas sensíveis, como senhas e tokens, não ficam visíveis.
+- O acesso aos dados da empresa é **de leitura**: vendas, estoque, compras, finanças e contabilidade, agregados conforme a pergunta. Colunas sensíveis, como senhas e tokens, não ficam visíveis.
+- A única gravação é a ferramenta `salvar_analise`: guarda no Have Gestor o texto de uma análise pronta (rotina diária, reunião, diagnóstico), com a empresa, o usuário e a data, para a equipe ler na tela Análises da IA. Nenhum dado da empresa é alterado.
 
 ## O que a Have registra
 O servidor do conector registra, para auditoria e segurança: usuário, empresa, aplicativo de IA usado, consulta executada, número de linhas, duração e eventuais erros. As conexões (autorizações) ficam guardadas até expirarem ou serem revogadas. O administrador da empresa vê e revoga conexões no Have Gestor em Configurações → Conectar IA.

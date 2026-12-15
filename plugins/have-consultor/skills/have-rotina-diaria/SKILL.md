@@ -1,6 +1,6 @@
 ---
 name: have-rotina-diaria
-description: Rotina diária automática da Have — lê a agenda do dia, acha as reuniões com clientes do Have Gestor, prepara cada reunião (3 números, 1 alerta, 2 perguntas) e monta um painel que se lê em 10 segundos; ao longo do dia, só avisa quando algo sai da linha. Use quando pedirem "rotina Have", "rotina diária", "prepara minhas reuniões", "briefing da manhã", "o que tenho hoje com clientes", em tarefas agendadas (Claude Duet, tarefas recorrentes) ou quando o pedido for só "rode a rotina".
+description: Rotina diária automática da Have — lê a agenda do dia, acha as reuniões com clientes do Have Gestor, prepara cada reunião (3 números, 1 alerta, 2 perguntas), guarda cada análise no Have Gestor e monta um painel que se lê em 10 segundos; ao longo do dia, só avisa quando algo sai da linha. Use quando pedirem "rotina Have", "rotina diária", "prepara minhas reuniões", "briefing da manhã", "o que tenho hoje com clientes", em tarefas agendadas (Claude Duet, tarefas recorrentes) ou quando o pedido for só "rode a rotina".
 ---
 
 # Rotina diária Have
@@ -10,9 +10,9 @@ Feita para rodar **sozinha**, numa tarefa agendada (ex.: Claude Duet, todo dia �
 Leia antes `have-dados`. Regras de cada área: `have-estoque`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`.
 
 ## Modo
-- **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 5, entrega completa.
-- **Acompanhamento** (rodadas ao longo do dia): só o passo 4 para os clientes do dia. Se nada passou dos limites, **não mande mensagem**. Se algo passou, mande só o alerta.
-- **Uma reunião** ("prepara a reunião com a Lanzi"): passos 3 e 4 para esse cliente.
+- **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 7, entrega completa.
+- **Acompanhamento** (rodadas ao longo do dia): só os passos 4 e 5 para os clientes do dia, e o 7 quando houver alerta. Se nada passou dos limites, **não mande mensagem**. Se algo passou, mande só o alerta.
+- **Uma reunião** ("prepara a reunião com a Lanzi"): passos 3 a 7 para esse cliente.
 
 ## 1. Agenda do dia
 Use o conector de agenda que estiver ligado (Google Agenda, Outlook). Pegue os eventos de hoje, em `America/Sao_Paulo`. Sem conector de agenda: diga isso em uma linha e peça para conectar. Não invente reuniões.
@@ -23,7 +23,13 @@ Use o conector de agenda que estiver ligado (Google Agenda, Outlook). Pegue os e
 3. Evento sem cliente reconhecido = reunião interna: liste no fim, sem análise.
 4. Ficou em dúvida entre duas empresas: não escolha. Escreva "não identifiquei o cliente" naquela reunião.
 
-## 3. Números de cada cliente (no máximo 6 consultas por cliente, sempre agregadas)
+## 3. Memória do cliente
+Antes dos números, rode `listar_analises` (empresa do cliente, `limite` 5). Se houver análise dos últimos 14 dias, abra a mais recente com `id` e use para:
+- comparar os números de hoje com os da última vez ("parado caiu de R$ 1,2 mi para R$ 1,0 mi");
+- não repetir pergunta já feita, ou cobrar a resposta dela.
+Sem `listar_analises` no conector (versão antiga), siga sem memória.
+
+## 4. Números de cada cliente (no máximo 6 consultas por cliente, sempre agregadas)
 Passe `empresa` em toda chamada e **nunca some empresas diferentes**.
 1. **Frescor dos dados:** última data em `bd_vendas` e em `estoque_snapshot_diario`. Dado com mais de 2 dias de atraso vira alerta e entra como ressalva em todos os números.
 2. **Vendas do mês:** faturamento do mês até ontem × mesmo período do mês anterior e × meta do mês (`forecast_meta_mes`), se houver.
@@ -36,7 +42,7 @@ Tabela ausente ou vazia = "sem dado", nunca zero.
 ### Kits espelhados (erro comum que infla o estoque)
 Se `sku_kits` estiver vazio e houver SKUs com o mesmo produto em quantidades proporcionais (ex.: avulso 24.385 e "kit 2" 12.192), o estoque está contado várias vezes. Conte o estoque físico só uma vez, diga qual base usou e ponha "kits sem cadastro" como alerta do cliente.
 
-## 4. Alertas (limites padrão; se o usuário der outros limites na tarefa agendada, valem os dele)
+## 5. Alertas (limites padrão; se o usuário der outros limites na tarefa agendada, valem os dele)
 - Faturamento do mês abaixo de 90% da meta proporcional ao dia.
 - MC % caiu mais de 2 pontos contra o mês anterior.
 - Estoque parado acima de 30% do valor do estoque.
@@ -44,7 +50,7 @@ Se `sku_kits` estiver vazio e houver SKUs com o mesmo produto em quantidades pro
 - Dados atrasados mais de 2 dias, ou estoque inflado por kits.
 Em cada cliente, escolha **um** alerta: o de maior impacto em R$.
 
-## 5. Entrega
+## 6. Entrega
 Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem da agenda.
 
 ```
@@ -61,9 +67,15 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 ```
 - As perguntas saem dos números. Exemplo: "Os R$ 213 mil da cadeira P500 parados há 190 dias com margem de 0,8%: liquidamos ou renegociamos o custo?"
 - Valores em R$ mil, percentuais com 1 casa, sempre com o período.
-- Se der para publicar um artefato, publique o painel nele e mande o link. Senão, mande o texto acima.
+- Mande o painel e os cartões na resposta.
+
+## 7. Salvar no Have Gestor
+No modo manhã e no modo uma reunião, salve **um cartão por cliente** com `salvar_analise`:
+- `empresa`: o cliente; `tipo`: `rotina_diaria` (ou `reuniao`, quando for uma reunião só); `data`: o dia da reunião;
+- `titulo`: "Rotina <dd/mm> · reunião das <hh:mm>"; `conteudo`: o cartão inteiro em markdown, com os números, o alerta e as perguntas.
+No modo acompanhamento, salve só quando houver alerta novo (`tipo` `rotina_diaria`, título "Alerta <hh:mm>"). Se a gravação falhar, avise em uma linha e siga.
 
 ## Regras
-- Somente leitura. Não envie e-mail, não convide ninguém e não altere a agenda.
+- Nos dados da empresa, só leitura. A única gravação é `salvar_analise`. Não envie e-mail, não convide ninguém e não altere a agenda.
 - Não guarde dados de cliente em memória ou arquivos.
 - Sem reunião com cliente hoje: mande uma linha ("Nenhuma reunião com cliente hoje") e os alertas dos clientes que tiveram reunião nos últimos 7 dias, se houver.
