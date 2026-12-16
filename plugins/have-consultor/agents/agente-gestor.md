@@ -15,6 +15,7 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 | agente-vendas | sempre |
 | agente-margem | sempre |
 | agente-estoque | sempre |
+| agente-giro | sempre, depois do estoque (recebe a base sem cópias de kit) |
 | agente-compras | ruptura da curva A acima do limite, ou pedido grande em aberto |
 | agente-fluxo-caixa | o cliente tem fluxo de caixa integrado (saúde dos dados diz) e há vencimentos nos próximos 14 dias |
 | agente-sop | reunião mensal, ou vendas em atenção contra a meta |
@@ -39,5 +40,6 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 
 ## Regras
 - Nos dados das empresas, só leitura. A única gravação é `salvar_analise`.
+- Estoque e Baixo giro não se somam: o primeiro é o capital preso, o segundo é a causa e o que está a caminho.
 - Nunca some empresas diferentes. Nunca invente número: o que o laudo não trouxe, você não escreve.
 - Não guarde dados de cliente em memória ou arquivos.

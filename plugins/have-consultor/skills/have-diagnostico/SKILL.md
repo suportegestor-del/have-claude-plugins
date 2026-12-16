@@ -13,7 +13,7 @@ Use esta skill quando não houver subagentes disponíveis (claude.ai / app). No 
 3. **Análises por área**, cada uma seguindo sua skill e produzindo o laudo padrão dos agentes (título `### Laudo · <Área> · <alerta> · confiança <nível>`, números, alerta, causa, ação, pergunta aberta e tabela de detalhe):
    1. `have-vendas`
    2. `have-margem`
-   3. `have-estoque`
+   3. `have-estoque` e `have-giro`
    4. `have-compras`
    5. `have-fluxo-caixa`
    6. `have-sop`

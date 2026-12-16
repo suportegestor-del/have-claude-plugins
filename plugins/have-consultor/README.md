@@ -5,9 +5,9 @@ Agentes de análise para **clientes e consultores do Have Gestor**, a plataforma
 ## O que faz
 - **Diagnóstico completo** da empresa: vendas, margem, estoque, compras, fluxo de caixa, S&OP (previsão × realizado) e contábil, com o cruzamento entre as áreas (por exemplo: as compras sugeridas cabem no caixa? o canal que mais cresce dá margem?).
 - **Agente gestor "Edson"**: chefia a rotina diária. Escolhe os especialistas de cada cliente, confere os laudos, manda cavar mais quando algo é grave ou não fecha e escreve o relatório do dia. As prioridades e limites dele ficam na skill `have-ficha-edson`, que cada pessoa pode ajustar.
-- **Agentes especialistas**: saúde dos dados (atraso e kits sem cadastro), vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil, preço contra concorrentes e resumo executivo. Todos devolvem o mesmo laudo: números, alerta, confiança, causa, ação e pergunta aberta.
+- **Agentes especialistas**: saúde dos dados (atraso e kits sem cadastro), vendas, margem, fluxo de caixa, compras, estoque, baixo giro, S&OP, contábil, preço contra concorrentes e resumo executivo. Todos devolvem o mesmo laudo: números, alerta, confiança, causa, ação e pergunta aberta.
 - **Skills** com o dicionário de dados e as regras de cálculo do Have Gestor, padrão de gráficos e modelo de relatório/apresentação.
-- **Comandos** (Claude Code): `/have-consultor:edson`, `:rotina`, `:diagnostico`, `:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:sop`, `:contabil`, `:resumo`.
+- **Comandos** (Claude Code): `/have-consultor:edson`, `:rotina`, `:diagnostico`, `:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:giro`, `:sop`, `:contabil`, `:resumo`.
 
 ## Requisitos
 É preciso ter um **usuário ativo no Have Gestor** com perfil admin, gestor, consultor ou have. Sem esse login o plugin não acessa dado nenhum.

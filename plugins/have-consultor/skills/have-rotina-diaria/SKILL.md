@@ -7,7 +7,7 @@ description: Rotina diária automática da Have — lê a agenda do dia, acha as
 
 Feita para rodar **sozinha**, numa tarefa agendada (ex.: Claude Duet, todo dia útil às 7h), sem o usuário digitar mais nada. Quem usa: o dono da consultoria, consultores e contadores que atendem vários clientes do Have Gestor.
 
-Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`.
+Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-giro`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`.
 
 **Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver (claude.ai, Duet sem subagentes), faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
 
@@ -89,6 +89,7 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 - Valores em R$ mil, percentuais com 1 casa, sempre com o período.
 - A parte de cima (até "Ação do cliente") cabe em ~15 linhas: é o que se lê antes da reunião. A profundidade fica nos laudos, com as tabelas de SKUs completas, sem resumir em uma linha.
 - Estoque: separe sempre **sem venda em 90 dias** de **excesso** (cobertura acima de 180 dias). "Parado" é só o primeiro.
+- Baixo giro vem logo depois do Estoque, sempre: giro por fornecedor, grade desbalanceada e SKUs a caminho do excesso. Não some com o parado.
 - Mande na resposta o painel e a parte de cima de cada cartão; diga que os laudos completos estão em Have > Análises da IA.
 
 ## 7. Salvar no Have Gestor
