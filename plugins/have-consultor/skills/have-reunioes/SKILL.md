@@ -20,13 +20,14 @@ Precisa do conector do **Notion** ligado com a conta da Have (workspace da Have)
    - `Assunto` contém o nome curto do cliente (`string_contains`, ex.: "empresa x").
    Muitas reuniões não estão ligadas ao cliente pela relação: o filtro pelo título é obrigatório, não é plano B.
 4. **Escolher:** as reuniões dos últimos **60 dias**, no máximo **5**, da mais nova para a mais velha. Sem reunião em 60 dias: pegue só a mais recente e diga há quantos dias foi.
-5. **Ler cada uma** (`fetch` da página):
-   - use `Resumo`/`Summary` e as notas do corpo (decisões, próximos passos, `[ ]`);
-   - se o resumo for fraco (só cumprimentos, "transcrição pouco clara", ou menos de 2 frases úteis), abra de novo com `include_transcript: true` e tire você os combinados e os números. Só na reunião mais recente e na anterior: transcrição é longa.
+5. **Ler cada uma** (`fetch` da página), nesta ordem:
+   - **o corpo da página primeiro**: a seção de resumo da IA (`meeting-notes-section-summary`) traz *Action Items*, *Decisions*, *Open Questions* e *Summary*, e é a melhor fonte; depois as notas escritas pela equipe (`[ ]` de tarefa);
+   - os campos `Resumo`/`Summary` do banco **não são confiáveis**: às vezes só descrevem os cumprimentos ou o clima, mesmo quando o corpo está completo;
+   - se o corpo não tiver seção de resumo (só o modelo "Pontos principais / Decisões / Próximos passos" vazio), abra de novo com `include_transcript: true` e tire você os combinados e os números. Só na reunião mais recente e na anterior: a transcrição é longa, tem erros de reconhecimento de voz e os falantes vêm como letras (A, B, C). Use só o que estiver claro; número dito de forma confusa vai como "citado, a confirmar".
 6. **Conferir no Have Gestor** (quando o conector have-gestor estiver ligado): até **3 consultas**, só para combinados com número ou prazo que o banco mostra (ex.: "liquidar a cadeira P500 até dezembro" → estoque dela hoje; "o mês fecha em R$ 300 mil" → faturamento do mês em `bd_vendas`). Regras das áreas em `have-dados` e na skill da área.
 
 ## O que tirar
-- **Combinados:** quem, o quê, prazo. Dono "Have" ou nome do consultor = ação interna; dono do cliente = ação do cliente.
+- **Combinados:** quem, o quê, prazo. Muitos itens vêm "owner not stated": escreva "sem dono" e cobre o dono na pergunta. Dono "Have" ou nome do consultor = ação interna; dono do cliente = ação do cliente.
 - **Números ditos na reunião** (faturamento, caixa, meta, estoque, prazo de fornecedor), com a data em que foram ditos.
 - **Pendências e dúvidas** que ficaram abertas.
 - **Mudanças** de rumo (meta nova, fornecedor trocado, canal novo, sócio novo).
