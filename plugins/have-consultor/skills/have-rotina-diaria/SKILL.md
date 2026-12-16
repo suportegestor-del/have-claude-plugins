@@ -40,7 +40,7 @@ Passe `empresa` em toda chamada e **nunca some empresas diferentes**.
 
 **Modo enxuto (acompanhamento):** no máximo 6 consultas por cliente, só os itens abaixo.
 1. **Frescor dos dados:** última data em `bd_vendas` e em `estoque_snapshot_diario`. Dado com mais de 2 dias de atraso vira alerta e entra como ressalva em todos os números.
-2. **Vendas do mês:** faturamento do mês até ontem × mesmo período do mês anterior e × meta do mês (`forecast_meta_mes`), se houver.
+2. **Vendas do mês:** faturamento do mês até ontem × mesmo período do mês anterior e × meta do mês (`forecast_meta_mes`), se houver. Se o mês anterior teve evento sazonal (ex.: Black Friday), compare também com o mesmo período do ano anterior e diga qual base vale (regra da ficha).
 3. **Margem:** MC % do mês × mês anterior (regra de `have-margem`).
 4. **Estoque parado:** valor com cobertura acima de 180 dias + sem venda em 90 dias (regra de `have-estoque`). **Antes, confira kits espelhados** (seção abaixo).
 5. **Ruptura:** quantos SKUs curva A estão com alerta `RUPTURA IMINENTE` ou `PEDIR AGORA` em `ponto_pedido`.
@@ -69,7 +69,7 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 ## <hh:mm> · <Cliente>
 > <de quando são os dados e o período comparado, em 1 linha>
 
-**Manchete:** <o problema e a resposta numa frase. Ex.: "O caixa fica R$ 120 mil negativo no dia 18: adiar marketing e um fornecedor e liquidar R$ 60 mil de excesso fecha o mês positivo.">
+**Manchete:** <o problema e a resposta numa frase, em linguagem de dono (sem nome de sistema, tabela ou campo). Ex.: "O caixa fica R$ 120 mil negativo no dia 18: adiar marketing e um fornecedor e liquidar R$ 60 mil de excesso fecha o mês positivo.">
 
 **Resposta da Have** (alerta do dia)
 | Opção | O que fazer | Efeito em R$ | Contra |
@@ -95,6 +95,9 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 <as 3 rodadas, os insights novos, a posição final de cada consultor e a divergência (formato da `have-comite`)>
 
 ### Laudo · Edson · <alerta do dia> · confiança <nível>
+**O que mudou contra a rodada anterior:** <só se houver outra análise do mesmo cliente no mesmo dia>
+**Plano do excesso (mês seguinte):** <quanto liberar, como, até quando>
+**Somas conferidas:** <1-2 linhas>
 **Cruzamentos:** <ex.: caixa negativo → compra só da curva A em ruptura (R$ 18 mil); excesso de R$ 700 mil → fonte de caixa>
 **Cavar mais:** <cada rodada: o que não fechava → o que se descobriu>
 **Não chamados:** <especialista: motivo>
@@ -115,6 +118,7 @@ No modo manhã e no modo uma reunião, salve **um cartão por cliente** com `sal
 - `empresa`: o cliente; `tipo`: `rotina_diaria` (ou `reuniao`, quando for uma reunião só);
 - `data`: **sempre o dia da reunião** no formato AAAA-MM-DD, mesmo que a rotina rode na véspera (sem `data`, o Have Gestor grava o dia em que rodou);
 - `titulo`: "Rotina <dd/mm> · reunião das <hh:mm>"; `conteudo`: o cartão inteiro em markdown, com os números, o alerta e as perguntas.
+**Nova rodada no mesmo dia:** antes de salvar, veja em `listar_analises` se já existe análise do mesmo cliente com a mesma `data`. Se existir, o título ganha "· substitui a nº <id>" e a primeira linha do conteúdo diz "Esta análise substitui a nº <id>: use esta." Os números que mudaram vão no laudo do Edson ("O que mudou contra a rodada anterior"), não no cartão.
 No modo acompanhamento, salve só quando houver alerta novo (`tipo` `rotina_diaria`, título "Alerta <hh:mm>"). Se a gravação falhar, avise em uma linha e siga.
 
 ## Regras

@@ -38,7 +38,8 @@ Cada consultor **contesta pelo menos 2 pontos**: um da recomendação do Edson e
 - premissa fraca ("o desconto de 15% não paga a comissão de 20% desse canal");
 - conta errada ou incompleta ("o adiamento só empurra o buraco para o dia 28");
 - efeito colateral em outra área ("liquidar a curva AA gera ruptura em 40 dias");
-- número que o dado não sustenta ("esse estoque pode ser saldo-padrão").
+- número que o dado não sustenta ("esse estoque pode ser saldo-padrão");
+- base de comparação enganosa ("a queda de 36% é contra a Black Friday; contra o ano anterior, quanto dá?"). Com evento sazonal no período, alguém tem que levantar este ponto.
 
 Quem foi contestado responde em 1 linha: mantém (com número), ajusta ou desiste.
 Se uma contestação depender de um número que ninguém tem, o comitê pode pedir **uma consulta** ao especialista da área (no máximo **5 consultas** no comitê inteiro). Não dá para checar: registre como dúvida aberta.

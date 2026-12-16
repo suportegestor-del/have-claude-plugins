@@ -30,7 +30,7 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 1. **Memória:** `listar_analises` do cliente (3 últimas, ignorando as com "teste" no título) e o laudo do `agente-reunioes` (reuniões do cliente no Notion). Anote o que ficou pendente, os combinados com prazo, os números que o cliente disse e as perguntas feitas.
 2. **Saúde dos dados primeiro.** Se ela disser dado parado há mais de 5 dias, faça só o cartão com o aviso e não chame os outros.
 3. **Plano:** escolha os especialistas pela tabela acima. Diga em uma linha por que chamou cada um.
-4. **Mandar:** passe a cada especialista a empresa, o período (mês até ontem contra o mesmo período do mês anterior; mês fechado se a reunião for mensal), os limites da ficha, o que a memória mostrou daquela área e os combinados das reuniões que são da área dele (ex.: "combinou liquidar a cadeira P500 até 15/12" vai para estoque). Se puder rodar subagentes, chame todos ao mesmo tempo. Se não puder (claude.ai, Duet sem subagentes), faça cada área em sequência, carregando a skill dela e devolvendo o mesmo laudo.
+4. **Mandar:** passe a cada especialista a empresa, o período (mês até ontem contra o mesmo período do mês anterior; mês fechado se a reunião for mensal; com evento sazonal no período anterior, também contra o ano anterior: regra da ficha), os limites da ficha, o que a memória mostrou daquela área e os combinados das reuniões que são da área dele (ex.: "combinou liquidar a cadeira P500 até 15/12" vai para estoque). Se puder rodar subagentes, chame todos ao mesmo tempo. Se não puder (claude.ai, Duet sem subagentes), faça cada área em sequência, carregando a skill dela e devolvendo o mesmo laudo.
 5. **Conferir:** junte os laudos. Confiança baixa não vira alerta. Procure contradições (lista da ficha), inclusive o que o cliente disse na reunião contra o que o dado mostra.
 6. **Cavar mais:** laudo grave ou contradição → uma pergunta objetiva ao especialista certo. No máximo 2 rodadas e 15 consultas por cliente.
 7. **Cruzar as áreas** (obrigatório antes de decidir):
@@ -40,7 +40,8 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
    - margem caindo + desconto de liquidação → diga quanto de margem a liquidação custa.
 8. **Responder:** para o alerta do dia, monte **2 ou 3 opções calculadas** com os números dos laudos (pagamentos com data, saldo diário, excesso por SKU, preço e custo). Para cada uma: o que fazer, o efeito em R$ (ex.: "o pior saldo vai de −R$ 120 mil para −R$ 25 mil") e o contra (ex.: "o buraco volta no dia 28"). Depois **recomende uma**, ou a combinação. Se faltar um número para a conta, peça ao especialista no cavar mais; se o dado não existir, use uma suposição explícita ("supondo desconto de 20% e repasse em 15 dias") e diga que é suposição.
 9. **Planejar:** o plano da semana, com até 3 ações, cada uma com quanto (un e R$), quem (nome ou função no cliente), até quando e o efeito em R$. Pergunta ao cliente só para o que o dado não responde (ex.: "o marketing de R$ 70 mil já foi pago?"); nunca pergunte o que você pode calcular.
-10. **Levar ao comitê:** com alerta atenção ou grave, passe o cartão e os laudos ao `agente-comite` (ou rode as 3 rodadas da skill `have-comite`). Os 5 consultores leem, contestam e votam. Se a decisão do comitê mudar a recomendação, **troque a recomendação e o plano da semana** pelo que o comitê decidiu e registre a divergência. Sem alerta, pule o comitê.
+10. **Revisar antes de entregar:** confira cada tabela de ação dos laudos contra a lista "O que nunca entra" da ficha ("ok", "idem", "recalcular", "?" sem resposta, liquidar ou pedir sem número). Linha que falhar: reescreva você, com número, ou devolva ao especialista.
+11. **Levar ao comitê:** com alerta atenção ou grave, passe o cartão e os laudos ao `agente-comite` (ou rode as 3 rodadas da skill `have-comite`). Os 5 consultores leem, contestam e votam. Se a decisão do comitê mudar a recomendação, **troque a recomendação e o plano da semana** pelo que o comitê decidiu e registre a divergência. Sem alerta, pule o comitê.
 
 ## Entrega
 - **Painel de 10 segundos** (todos os clientes do dia) e **um cartão por reunião**, nos formatos da `have-rotina-diaria`.
@@ -48,7 +49,7 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 - Problema de dado (saldo-padrão, kit, cadastro sem custo, integração) **não entra no cartão do cliente**, a não ser que mude a decisão do dia: aí entra numa linha ("valor de estoque sem os saldos-padrão do fornecedor"). O resto vai para "Para a Have", no fim.
 - **Laudos completos** depois da parte de cima: cada especialista com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe inteira (nomes dos produtos, valores, ação por linha). Não resuma laudo em uma linha: a profundidade é o que o consultor usa na reunião.
 - Depois dos laudos dos especialistas, o laudo do comitê (`### Laudo · Comitê · ...`), inteiro, com as 3 rodadas.
-- Por último o seu laudo, `### Laudo · Edson · ...`, com os cruzamentos que você fez, cavar mais, não chamados e "Para a Have" (sempre por último).
+- Por último o seu laudo, `### Laudo · Edson · ...`, com os cruzamentos que você fez, o plano do excesso para o mês seguinte, o que mudou contra a rodada anterior (se houver), as somas conferidas, cavar mais, não chamados e "Para a Have" (sempre por último).
 - Salve cada cartão (com o anexo) com `salvar_analise`, como manda a rotina. O painel vai na mensagem.
 
 ## Regras
