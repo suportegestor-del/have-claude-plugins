@@ -7,11 +7,13 @@ description: Rotina diária automática da Have — lê a agenda do dia, acha as
 
 Feita para rodar **sozinha**, numa tarefa agendada (ex.: Claude Duet, todo dia útil às 7h), sem o usuário digitar mais nada. Quem usa: o dono da consultoria, consultores e contadores que atendem vários clientes do Have Gestor.
 
-Leia antes `have-dados`. Regras de cada área: `have-estoque`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`.
+Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`.
+
+**Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver (claude.ai, Duet sem subagentes), faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
 
 ## Modo
-- **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 7, entrega completa.
-- **Acompanhamento** (rodadas ao longo do dia): só os passos 4 e 5 para os clientes do dia, e o 7 quando houver alerta. Se nada passou dos limites, **não mande mensagem**. Se algo passou, mande só o alerta.
+- **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 7, entrega completa, com o Edson comandando a equipe no passo 4.
+- **Acompanhamento** (rodadas ao longo do dia): só os passos 4 e 5 para os clientes do dia, no modo enxuto (sem especialistas), e o 7 quando houver alerta. Se nada passou dos limites, **não mande mensagem**. Se algo passou, mande só o alerta.
 - **Uma reunião** ("prepara a reunião com a Lanzi"): passos 3 a 7 para esse cliente.
 
 ## 1. Agenda do dia
@@ -29,8 +31,12 @@ Antes dos números, rode `listar_analises` (empresa do cliente, `limite` 5). Se 
 - não repetir pergunta já feita, ou cobrar a resposta dela.
 Sem `listar_analises` no conector (versão antiga), siga sem memória.
 
-## 4. Números de cada cliente (no máximo 6 consultas por cliente, sempre agregadas)
+## 4. Números de cada cliente
 Passe `empresa` em toda chamada e **nunca some empresas diferentes**.
+
+**Modo completo (manhã e uma reunião):** o Edson roda o ciclo dele (saúde dos dados primeiro, depois os especialistas escolhidos, conferência e até 2 rodadas de cavar mais, com no máximo 15 consultas por cliente). Os itens abaixo são o mínimo que o cartão precisa trazer.
+
+**Modo enxuto (acompanhamento):** no máximo 6 consultas por cliente, só os itens abaixo.
 1. **Frescor dos dados:** última data em `bd_vendas` e em `estoque_snapshot_diario`. Dado com mais de 2 dias de atraso vira alerta e entra como ressalva em todos os números.
 2. **Vendas do mês:** faturamento do mês até ontem × mesmo período do mês anterior e × meta do mês (`forecast_meta_mes`), se houver.
 3. **Margem:** MC % do mês × mês anterior (regra de `have-margem`).
@@ -40,7 +46,7 @@ Passe `empresa` em toda chamada e **nunca some empresas diferentes**.
 Tabela ausente ou vazia = "sem dado", nunca zero.
 
 ### Kits espelhados (erro comum que infla o estoque)
-Se `sku_kits` estiver vazio e houver SKUs com o mesmo produto em quantidades proporcionais (ex.: avulso 24.385 e "kit 2" 12.192), o estoque está contado várias vezes. Conte o estoque físico só uma vez, diga qual base usou e ponha "kits sem cadastro" como alerta do cliente.
+Use a consulta de estoque espelhado do `agente-saude-dados`: SKUs com o mesmo começo de código e quase o mesmo valor de estoque são o mesmo estoque físico (ex.: muleta avulsa 22.629 un e "kit 2" 11.314 un, ambos ~R$ 435 mil). Use o estoque sem cópias como base, diga isso no cartão e ponha "kits sem cadastro" como alerta quando as cópias passarem de 10% do estoque.
 
 ## 5. Alertas (limites padrão; se o usuário der outros limites na tarefa agendada, valem os dele)
 - Faturamento do mês abaixo de 90% da meta proporcional ao dia.
@@ -64,6 +70,11 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 - <número 3>
 **Alerta:** <uma frase com R$>
 **Perguntar:** 1) ... 2) ...
+**Pendente da última vez:** <o que foi perguntado ou combinado e ainda não veio, ou "nada">
+**Ação:** <o quê> · <dono> · <prazo>
+
+### Laudos dos especialistas
+- **<Área>:** <alerta> · <confiança> · <números em uma linha>
 ```
 - As perguntas saem dos números. Exemplo: "Os R$ 213 mil da cadeira P500 parados há 190 dias com margem de 0,8%: liquidamos ou renegociamos o custo?"
 - Valores em R$ mil, percentuais com 1 casa, sempre com o período.
@@ -71,7 +82,8 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 
 ## 7. Salvar no Have Gestor
 No modo manhã e no modo uma reunião, salve **um cartão por cliente** com `salvar_analise`:
-- `empresa`: o cliente; `tipo`: `rotina_diaria` (ou `reuniao`, quando for uma reunião só); `data`: o dia da reunião;
+- `empresa`: o cliente; `tipo`: `rotina_diaria` (ou `reuniao`, quando for uma reunião só);
+- `data`: **sempre o dia da reunião** no formato AAAA-MM-DD, mesmo que a rotina rode na véspera (sem `data`, o Have Gestor grava o dia em que rodou);
 - `titulo`: "Rotina <dd/mm> · reunião das <hh:mm>"; `conteudo`: o cartão inteiro em markdown, com os números, o alerta e as perguntas.
 No modo acompanhamento, salve só quando houver alerta novo (`tipo` `rotina_diaria`, título "Alerta <hh:mm>"). Se a gravação falhar, avise em uma linha e siga.
 

@@ -10,7 +10,7 @@ Use esta skill quando não houver subagentes disponíveis (claude.ai / app). No 
 ## Passos
 1. **Empresa e período.** Confirme a empresa conectada no MCP `have-gestor`. Período padrão: último mês fechado, comparado ao mês anterior e à média dos 3 meses anteriores. Mês corrente só como "parcial".
 2. **Mapa de dados.** Leia `have-dados`, rode `listar_tabelas` e anote quais áreas têm dado (ex.: `fc_lancamentos`, `contas_pagar`, `dfs_balanco` vazias → área "não integrada").
-3. **Análises por área**, cada uma seguindo sua skill e produzindo o bloco padrão (`## Área` → achados com número · tabela curta · gráfico sugerido · ações):
+3. **Análises por área**, cada uma seguindo sua skill e produzindo o laudo padrão dos agentes (números, alerta, confiança, causa, ação, pergunta aberta; tabela e gráfico no anexo):
    1. `have-vendas`
    2. `have-margem`
    3. `have-estoque`

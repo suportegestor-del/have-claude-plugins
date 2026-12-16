@@ -4,9 +4,10 @@ Agentes de análise para **clientes e consultores do Have Gestor**, a plataforma
 
 ## O que faz
 - **Diagnóstico completo** da empresa: vendas, margem, estoque, compras, fluxo de caixa, S&OP (previsão × realizado) e contábil, com o cruzamento entre as áreas (por exemplo: as compras sugeridas cabem no caixa? o canal que mais cresce dá margem?).
-- **Agentes por área**: vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil e resumo executivo.
+- **Agente gestor "Edson"**: chefia a rotina diária. Escolhe os especialistas de cada cliente, confere os laudos, manda cavar mais quando algo é grave ou não fecha e escreve o relatório do dia. As prioridades e limites dele ficam na skill `have-ficha-edson`, que cada pessoa pode ajustar.
+- **Agentes especialistas**: saúde dos dados (atraso e kits sem cadastro), vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil, preço contra concorrentes e resumo executivo. Todos devolvem o mesmo laudo: números, alerta, confiança, causa, ação e pergunta aberta.
 - **Skills** com o dicionário de dados e as regras de cálculo do Have Gestor, padrão de gráficos e modelo de relatório/apresentação.
-- **Comandos** (Claude Code): `/have-consultor:diagnostico`, `:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:sop`, `:contabil`, `:resumo`.
+- **Comandos** (Claude Code): `/have-consultor:edson`, `:rotina`, `:diagnostico`, `:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:sop`, `:contabil`, `:resumo`.
 
 ## Requisitos
 É preciso ter um **usuário ativo no Have Gestor** com perfil admin, gestor, consultor ou have. Sem esse login o plugin não acessa dado nenhum.
@@ -25,7 +26,7 @@ Agentes de análise para **clientes e consultores do Have Gestor**, a plataforma
 4. Para analisar outra empresa, adicione outro conector com a mesma URL e faça login como a outra empresa.
 
 ## Rotina automática no Claude Duet (dono, consultores e contadores)
-A skill `have-rotina-diaria` roda sozinha todo dia: lê a agenda, acha as reuniões com clientes do Have Gestor, prepara cada uma (3 números, 1 alerta, 2 perguntas) e manda um painel que se lê em 10 segundos. Ao longo do dia, só avisa quando um cliente passa dos limites. Configuração, uma vez por pessoa:
+A skill `have-rotina-diaria` roda sozinha todo dia: lê a agenda, acha as reuniões com clientes do Have Gestor e o agente gestor Edson prepara cada uma com os especialistas (3 números, 1 alerta, 2 perguntas, a pendência da última vez e a ação com dono e prazo). Manda um painel que se lê em 10 segundos e salva cada cartão no Have Gestor (Have > Análises da IA). Ao longo do dia, só avisa quando um cliente passa dos limites. Configuração, uma vez por pessoa:
 1. No Claude Duet, instale o plugin **Have Consultor**.
 2. Conecte a **agenda** (Google Agenda ou Outlook) e o conector **have-gestor**, com o login que enxerga os clientes da pessoa.
 3. Em **Agendados**, crie duas tarefas:
