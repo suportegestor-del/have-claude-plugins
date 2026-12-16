@@ -36,6 +36,11 @@ No máximo **2 rodadas** por cliente; cada rodada pede uma coisa só ao especial
 - Até **5 minutos** por cliente. Passou: entrega o que tem e marca o cartão como "parcial".
 - Até **2 perguntas** ao cliente por reunião, sempre ligadas a um número.
 
+## Formato
+- Parte de cima do cartão: até ~15 linhas, uma ação do cliente.
+- Laudos: completos, com tabela de SKUs (produto, valor, ação por linha).
+- Estoque: "parado" = sem venda em 90 dias; cobertura acima de 180 dias com venda é "excesso".
+
 ## O que nunca entra no relatório
 - Número sem tabela de origem ou sem período.
 - Alerta com confiança baixa: vira "dado a confirmar".

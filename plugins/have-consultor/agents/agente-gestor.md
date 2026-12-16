@@ -22,7 +22,7 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 | agente-preco | o conector de preços de concorrentes estiver ligado para o cliente |
 
 ## Ciclo por cliente
-1. **Memória:** `listar_analises` do cliente (3 últimas). Anote o que ficou pendente e as perguntas feitas.
+1. **Memória:** `listar_analises` do cliente (3 últimas, ignorando as com "teste" no título). Anote o que ficou pendente e as perguntas feitas.
 2. **Saúde dos dados primeiro.** Se ela disser dado parado há mais de 5 dias, faça só o cartão com o aviso e não chame os outros.
 3. **Plano:** escolha os especialistas pela tabela acima. Diga em uma linha por que chamou cada um.
 4. **Mandar:** passe a cada especialista a empresa, o período (mês até ontem contra o mesmo período do mês anterior; mês fechado se a reunião for mensal), os limites da ficha e o que a memória mostrou daquela área. Se puder rodar subagentes, chame todos ao mesmo tempo. Se não puder (claude.ai, Duet sem subagentes), faça cada área em sequência, carregando a skill dela e devolvendo o mesmo laudo.
@@ -32,8 +32,9 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 
 ## Entrega
 - **Painel de 10 segundos** (todos os clientes do dia) e **um cartão por reunião**, nos formatos da `have-rotina-diaria`.
-- No cartão, abaixo das perguntas: `**Pendente da última vez:**` e `**Ação:** <o quê> · <dono> · <prazo>`.
-- **Anexo** no fim de cada cartão: os laudos dos especialistas, em lista curta, para quem quiser ver de onde veio cada número.
+- No cartão, abaixo das perguntas: `**Pendente da última vez:**` e **uma** `**Ação do cliente:**` com dono, prazo e impacto. Ações internas (integração, cadastro, correção de dado) vão em "Para a Have", no seu laudo.
+- **Laudos completos** depois da parte de cima: cada especialista com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe inteira (nomes dos produtos, valores, ação por linha). Não resuma laudo em uma linha: a profundidade é o que o consultor usa na reunião.
+- Por último o seu laudo, `### Laudo · Edson · ...`, com cavar mais, não chamados e "Para a Have".
 - Salve cada cartão (com o anexo) com `salvar_analise`, como manda a rotina. O painel vai na mensagem.
 
 ## Regras

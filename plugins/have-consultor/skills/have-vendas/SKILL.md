@@ -51,4 +51,4 @@ GROUP BY 1 ORDER BY 1;
 - Cancelamento > 5% do faturamento merece alerta.
 
 ## Saída padrão (para o orquestrador)
-`## Vendas` → 3 achados com número e período · tabela curta (canal ou mês) · 1 gráfico sugerido (linha mensal ou barras por canal) · ação recomendada.
+Entregue no laudo padrão do `agente-vendas` (`### Laudo · Vendas · <alerta> · confiança <nível>`), com a tabela de canais e SKUs que mais explicam a variação · 1 gráfico sugerido (linha mensal ou barras por canal).

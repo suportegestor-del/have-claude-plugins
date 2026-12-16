@@ -26,7 +26,7 @@ Use o conector de agenda que estiver ligado (Google Agenda, Outlook). Pegue os e
 4. Ficou em dúvida entre duas empresas: não escolha. Escreva "não identifiquei o cliente" naquela reunião.
 
 ## 3. Memória do cliente
-Antes dos números, rode `listar_analises` (empresa do cliente, `limite` 5). Se houver análise dos últimos 14 dias, abra a mais recente com `id` e use para:
+Antes dos números, rode `listar_analises` (empresa do cliente, `limite` 5). Ignore as análises com "teste" no título: não foram reuniões. Se houver análise dos últimos 14 dias, abra a mais recente com `id` e use para:
 - comparar os números de hoje com os da última vez ("parado caiu de R$ 1,2 mi para R$ 1,0 mi");
 - não repetir pergunta já feita, ou cobrar a resposta dela.
 Sem `listar_analises` no conector (versão antiga), siga sem memória.
@@ -65,20 +65,31 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 | Hora | Cliente | Faturamento x meta | MC % | Parado (R$) | Alerta |
 
 ## <hh:mm> · <Cliente>
+> <de quando são os dados e o período comparado, em 1 linha>
+
+**Manchete:** <1 frase: o que importa hoje>
 - <número 1 com comparação>
 - <número 2>
 - <número 3>
+
 **Alerta:** <uma frase com R$>
 **Perguntar:** 1) ... 2) ...
-**Pendente da última vez:** <o que foi perguntado ou combinado e ainda não veio, ou "nada">
-**Ação:** <o quê> · <dono> · <prazo>
+**Pendente da última vez:** <até 2 itens, ou "nada">
+**Ação do cliente:** <uma só: o quê> · <dono> · <prazo> · <impacto em R$>
 
-### Laudos dos especialistas
-- **<Área>:** <alerta> · <confiança> · <números em uma linha>
+## Laudos dos especialistas
+<o laudo de cada especialista chamado, inteiro, com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe>
+
+### Laudo · Edson · <alerta do dia> · confiança <nível>
+**Cavar mais:** <cada rodada: o que não fechava → o que se descobriu>
+**Não chamados:** <especialista: motivo>
+**Para a Have:** <ações internas: integrações, cadastros, correções de dado; não vão para o cliente>
 ```
 - As perguntas saem dos números. Exemplo: "Os R$ 213 mil da cadeira P500 parados há 190 dias com margem de 0,8%: liquidamos ou renegociamos o custo?"
 - Valores em R$ mil, percentuais com 1 casa, sempre com o período.
-- Mande o painel e os cartões na resposta.
+- A parte de cima (até "Ação do cliente") cabe em ~15 linhas: é o que se lê antes da reunião. A profundidade fica nos laudos, com as tabelas de SKUs completas, sem resumir em uma linha.
+- Estoque: separe sempre **sem venda em 90 dias** de **excesso** (cobertura acima de 180 dias). "Parado" é só o primeiro.
+- Mande na resposta o painel e a parte de cima de cada cartão; diga que os laudos completos estão em Have > Análises da IA.
 
 ## 7. Salvar no Have Gestor
 No modo manhã e no modo uma reunião, salve **um cartão por cliente** com `salvar_analise`:

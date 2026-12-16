@@ -47,12 +47,20 @@ Com `kits_cadastrados` > 0 o motor já deduplica: só reporte se as cópias pass
 
 ## Entrega: laudo
 ```
-## Saúde dos dados · <empresa> · <data>
+### Laudo · Saúde dos dados · <grave | atenção | nenhum> · confiança <alta | média | baixa>
 **Números:** última venda <data> · último estoque <data> · estoque do gestor R$ X mil, sem cópias R$ Y mil
 **Alerta:** nenhum | atenção | grave — <o quê>
 **Confiança:** alta | média | baixa
 **Módulos:** caixa <sim/não> · contábil <mês ou não> · meta <mês ou não>
 **Base de estoque para os outros:** <sem cópias | gestor>
 **Ação sugerida:** <ex.: cadastrar os kits TMCF04 e CV006 em Cadastros > Kits>
+
+**Detalhe:**
+| Fonte | Última data | Linhas | Situação |
+(vendas, estoque, ponto de pedido, pedidos de compra, kits, caixa, contas a pagar, balancete, meta)
+
+| SKU copiado | Igual a | Estoque R$ contado a mais |
+(até 10, maiores primeiro)
 ```
+A primeira linha é exatamente esse título: a tela do Have Gestor transforma em cartão com ícone e cor.
 Não salve dados da empresa em arquivos ou memória.
