@@ -41,8 +41,9 @@ Em empate, ganha o de maior impacto em R$.
 No máximo **2 rodadas** por cliente; cada rodada pede uma coisa só ao especialista ("de onde veio a queda de MC: canal, frete ou custo?").
 
 ## Limites
-- Até **15 consultas** por cliente, somando todos os especialistas.
-- Até **5 minutos** por cliente. Passou: entrega o que tem e marca o cartão como "parcial".
+- Até **15 consultas** por cliente, somando todos os especialistas, mais até **5** no comitê de consultores.
+- Comitê: 3 rodadas, 5 consultores, até 3 linhas por fala. Só com alerta atenção ou grave.
+- Até **5 minutos** por cliente (8 com comitê). Passou: entrega o que tem e marca o cartão como "parcial".
 - Até **2 perguntas** ao cliente por reunião, sempre ligadas a um número.
 
 ## Formato

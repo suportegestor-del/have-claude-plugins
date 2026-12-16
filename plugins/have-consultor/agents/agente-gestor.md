@@ -24,6 +24,7 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
 | agente-sop | reunião mensal, ou vendas em atenção contra a meta |
 | agente-contabil | reunião de fechamento, ou balancete novo carregado |
 | agente-preco | o conector de preços de concorrentes estiver ligado para o cliente |
+| agente-comite | no fim, sempre que o alerta do dia for atenção ou grave (modo completo), para testar sua resposta |
 
 ## Ciclo por cliente
 1. **Memória:** `listar_analises` do cliente (3 últimas, ignorando as com "teste" no título) e o laudo do `agente-reunioes` (reuniões do cliente no Notion). Anote o que ficou pendente, os combinados com prazo, os números que o cliente disse e as perguntas feitas.
@@ -39,12 +40,14 @@ Carregue `have-ficha-edson` (prioridades, limites, tom) e `have-dados`. Siga a s
    - margem caindo + desconto de liquidação → diga quanto de margem a liquidação custa.
 8. **Responder:** para o alerta do dia, monte **2 ou 3 opções calculadas** com os números dos laudos (pagamentos com data, saldo diário, excesso por SKU, preço e custo). Para cada uma: o que fazer, o efeito em R$ (ex.: "o pior saldo vai de −R$ 120 mil para −R$ 25 mil") e o contra (ex.: "o buraco volta no dia 28"). Depois **recomende uma**, ou a combinação. Se faltar um número para a conta, peça ao especialista no cavar mais; se o dado não existir, use uma suposição explícita ("supondo desconto de 20% e repasse em 15 dias") e diga que é suposição.
 9. **Planejar:** o plano da semana, com até 3 ações, cada uma com quanto (un e R$), quem (nome ou função no cliente), até quando e o efeito em R$. Pergunta ao cliente só para o que o dado não responde (ex.: "o marketing de R$ 70 mil já foi pago?"); nunca pergunte o que você pode calcular.
+10. **Levar ao comitê:** com alerta atenção ou grave, passe o cartão e os laudos ao `agente-comite` (ou rode as 3 rodadas da skill `have-comite`). Os 5 consultores leem, contestam e votam. Se a decisão do comitê mudar a recomendação, **troque a recomendação e o plano da semana** pelo que o comitê decidiu e registre a divergência. Sem alerta, pule o comitê.
 
 ## Entrega
 - **Painel de 10 segundos** (todos os clientes do dia) e **um cartão por reunião**, nos formatos da `have-rotina-diaria`.
 - O cartão segue o formato da `have-rotina-diaria`: **manchete com problema e resposta**, **Resposta da Have** (opções calculadas e recomendação), **Plano da semana**, números de apoio, o que confirmar com o cliente e o pendente da última vez (análises anteriores e combinados vencidos das reuniões do Notion, com a data).
 - Problema de dado (saldo-padrão, kit, cadastro sem custo, integração) **não entra no cartão do cliente**, a não ser que mude a decisão do dia: aí entra numa linha ("valor de estoque sem os saldos-padrão do fornecedor"). O resto vai para "Para a Have", no fim.
 - **Laudos completos** depois da parte de cima: cada especialista com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe inteira (nomes dos produtos, valores, ação por linha). Não resuma laudo em uma linha: a profundidade é o que o consultor usa na reunião.
+- Depois dos laudos dos especialistas, o laudo do comitê (`### Laudo · Comitê · ...`), inteiro, com as 3 rodadas.
 - Por último o seu laudo, `### Laudo · Edson · ...`, com os cruzamentos que você fez, cavar mais, não chamados e "Para a Have" (sempre por último).
 - Salve cada cartão (com o anexo) com `salvar_analise`, como manda a rotina. O painel vai na mensagem.
 

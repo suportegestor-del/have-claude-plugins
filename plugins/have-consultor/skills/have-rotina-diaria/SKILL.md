@@ -36,7 +36,7 @@ Sem `listar_analises` no conector (versão antiga), siga sem memória.
 ## 4. Números de cada cliente
 Passe `empresa` em toda chamada e **nunca some empresas diferentes**.
 
-**Modo completo (manhã e uma reunião):** o Edson roda o ciclo dele (saúde dos dados primeiro, depois os especialistas escolhidos, conferência e até 2 rodadas de cavar mais, com no máximo 15 consultas por cliente). Os itens abaixo são o mínimo que o cartão precisa trazer.
+**Modo completo (manhã e uma reunião):** o Edson roda o ciclo dele (saúde dos dados primeiro, depois os especialistas escolhidos, conferência e até 2 rodadas de cavar mais, com no máximo 15 consultas por cliente) e, quando houver alerta, leva a resposta ao **comitê de consultores** (`have-comite`: 5 consultores, 3 rodadas, até 5 consultas a mais). No modo acompanhamento não há comitê. Os itens abaixo são o mínimo que o cartão precisa trazer.
 
 **Modo enxuto (acompanhamento):** no máximo 6 consultas por cliente, só os itens abaixo.
 1. **Frescor dos dados:** última data em `bd_vendas` e em `estoque_snapshot_diario`. Dado com mais de 2 dias de atraso vira alerta e entra como ressalva em todos os números.
@@ -76,7 +76,8 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 |---|---|---|---|
 | A | <ação concreta, com valores e datas> | <ex.: pior saldo vai de −R$ 120 mil para −R$ 25 mil> | <ex.: o buraco volta no dia 28> |
 | B | ... | ... | ... |
-**Recomendação:** <a opção (ou a combinação) e por quê, em 1-2 linhas>
+**Recomendação:** <a opção (ou a combinação) e por quê, em 1-2 linhas; já com o que o comitê decidiu>
+**Comitê:** <decisão em 1 linha · placar (ex.: 4 a 1) · o insight novo mais forte · a divergência, se houver>
 
 **Plano da semana**
 | # | Ação | Quanto | Quem | Até | Efeito em R$ |
@@ -89,6 +90,9 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 
 ## Laudos dos especialistas
 <o laudo de cada especialista chamado, inteiro, com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe>
+
+### Laudo · Comitê · <alerta> · confiança <nível>
+<as 3 rodadas, os insights novos, a posição final de cada consultor e a divergência (formato da `have-comite`)>
 
 ### Laudo · Edson · <alerta do dia> · confiança <nível>
 **Cruzamentos:** <ex.: caixa negativo → compra só da curva A em ruptura (R$ 18 mil); excesso de R$ 700 mil → fonte de caixa>

@@ -20,5 +20,6 @@ Use esta skill quando não houver subagentes disponíveis (claude.ai / app). No 
    7. `have-contabil`
    8. `have-reunioes`, quando o conector do Notion estiver ligado: combinados e números ditos nas reuniões, conferidos contra as áreas acima
    Seja econômico: 2–4 consultas agregadas por área.
-4. **Resumo executivo** com `have-resumo-executivo` (cruzamento entre áreas, manchetes, ações com R$).
-5. **Entrega**: o resumo primeiro, depois os blocos por área. Ofereça gerar relatório/deck (`have-apresentacao`) com gráficos (`have-graficos`).
+4. **Comitê de consultores** (`have-comite`) sobre os alertas atenção e grave: 5 consultores, 3 rodadas, decisão com placar.
+5. **Resumo executivo** com `have-resumo-executivo` (cruzamento entre áreas, manchetes, ações com R$).
+6. **Entrega**: o resumo primeiro, depois os blocos por área. Ofereça gerar relatório/deck (`have-apresentacao`) com gráficos (`have-graficos`).
