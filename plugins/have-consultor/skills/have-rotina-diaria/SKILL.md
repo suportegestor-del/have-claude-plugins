@@ -69,27 +69,38 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 ## <hh:mm> · <Cliente>
 > <de quando são os dados e o período comparado, em 1 linha>
 
-**Manchete:** <1 frase: o que importa hoje>
-- <número 1 com comparação>
-- <número 2>
-- <número 3>
+**Manchete:** <o problema e a resposta numa frase. Ex.: "O caixa fica R$ 120 mil negativo no dia 18: adiar marketing e um fornecedor e liquidar R$ 60 mil de excesso fecha o mês positivo.">
 
-**Alerta:** <uma frase com R$>
-**Perguntar:** 1) ... 2) ...
+**Resposta da Have** (alerta do dia)
+| Opção | O que fazer | Efeito em R$ | Contra |
+|---|---|---|---|
+| A | <ação concreta, com valores e datas> | <ex.: pior saldo vai de −R$ 120 mil para −R$ 25 mil> | <ex.: o buraco volta no dia 28> |
+| B | ... | ... | ... |
+**Recomendação:** <a opção (ou a combinação) e por quê, em 1-2 linhas>
+
+**Plano da semana**
+| # | Ação | Quanto | Quem | Até | Efeito em R$ |
+|---|---|---|---|---|---|
+| 1 | <ex.: liquidar os 3 SKUs de maior excesso com 15% de desconto no marketplace> | 450 un · R$ 80 mil em estoque | comercial | 22/12 | entra ~R$ 60 mil em 15 dias |
+
+**Números de apoio:** <3 linhas, cada uma com período e comparação>
+**Confirmar com o cliente:** <até 2 perguntas, só o que o dado não responde>
 **Pendente da última vez:** <até 2 itens (análises anteriores e combinados das reuniões, com a data), ou "nada">
-**Ação do cliente:** <uma só: o quê> · <dono> · <prazo> · <impacto em R$>
 
 ## Laudos dos especialistas
 <o laudo de cada especialista chamado, inteiro, com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe>
 
 ### Laudo · Edson · <alerta do dia> · confiança <nível>
+**Cruzamentos:** <ex.: caixa negativo → compra só da curva A em ruptura (R$ 18 mil); excesso de R$ 700 mil → fonte de caixa>
 **Cavar mais:** <cada rodada: o que não fechava → o que se descobriu>
 **Não chamados:** <especialista: motivo>
 **Para a Have:** <ações internas: integrações, cadastros, correções de dado; não vão para o cliente>
 ```
-- As perguntas saem dos números. Exemplo: "Os R$ 213 mil da cadeira P500 parados há 190 dias com margem de 0,8%: liquidamos ou renegociamos o custo?"
+- **Resposta antes de pergunta.** O que dá para calcular, o Edson calcula e recomenda; não devolve ao cliente como pergunta. Errado: "qual pagamento dá para adiar?". Certo: "adiar o marketing (R$ 70 mil) e o fornecedor X (R$ 30 mil) leva o pior saldo de −R$ 120 mil para −R$ 20 mil; o resto vem da liquidação do excesso".
+- Toda ação tem número: quantidade, preço, data e efeito em R$. "Liquidar", "pedir", "idem" e "dono a confirmar" sozinhos não valem.
+- Suposição (desconto, prazo de repasse, data de um pagamento) aparece escrita como suposição.
 - Valores em R$ mil, percentuais com 1 casa, sempre com o período.
-- A parte de cima (até "Ação do cliente") cabe em ~15 linhas: é o que se lê antes da reunião. A profundidade fica nos laudos, com as tabelas de SKUs completas, sem resumir em uma linha.
+- A parte de cima (até "Pendente da última vez") cabe em uma tela: é o que se lê antes da reunião. Problema de dado não entra nela, salvo se mudar a decisão. A profundidade fica nos laudos, com as tabelas de SKUs completas, sem resumir em uma linha.
 - Estoque: separe sempre **sem venda em 90 dias** de **excesso** (cobertura acima de 180 dias). "Parado" é só o primeiro.
 - O laudo de Reuniões vem primeiro entre os laudos: é o contexto do que foi combinado.
 - Baixo giro vem logo depois do Estoque, sempre: giro por fornecedor, grade desbalanceada e SKUs a caminho do excesso. Não some com o parado.
