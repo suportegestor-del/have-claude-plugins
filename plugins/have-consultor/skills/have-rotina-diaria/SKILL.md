@@ -7,7 +7,7 @@ description: Rotina diária automática da Have — lê a agenda do dia, acha as
 
 Feita para rodar **sozinha**, numa tarefa agendada (ex.: Claude Duet, todo dia útil às 7h), sem o usuário digitar mais nada. Quem usa: o dono da consultoria, consultores e contadores que atendem vários clientes do Have Gestor.
 
-Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-giro`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`.
+Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-giro`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`. Reuniões do cliente no Notion: `have-reunioes`.
 
 **Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver (claude.ai, Duet sem subagentes), faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
 
@@ -30,6 +30,8 @@ Antes dos números, rode `listar_analises` (empresa do cliente, `limite` 5). Ign
 - comparar os números de hoje com os da última vez ("parado caiu de R$ 1,2 mi para R$ 1,0 mi");
 - não repetir pergunta já feita, ou cobrar a resposta dela.
 Sem `listar_analises` no conector (versão antiga), siga sem memória.
+
+**Reuniões no Notion:** se o conector do Notion estiver ligado, rode também o `agente-reunioes` (ou a skill `have-reunioes`) para o cliente: reuniões dos últimos 60 dias, combinados com prazo, números ditos e o que ficou pendente. Combinado do cliente vencido entra em "Pendente da última vez" com a data da reunião; número dito que não bate com o dado vira pergunta. No modo acompanhamento, pule esta parte.
 
 ## 4. Números de cada cliente
 Passe `empresa` em toda chamada e **nunca some empresas diferentes**.
@@ -74,7 +76,7 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 
 **Alerta:** <uma frase com R$>
 **Perguntar:** 1) ... 2) ...
-**Pendente da última vez:** <até 2 itens, ou "nada">
+**Pendente da última vez:** <até 2 itens (análises anteriores e combinados das reuniões, com a data), ou "nada">
 **Ação do cliente:** <uma só: o quê> · <dono> · <prazo> · <impacto em R$>
 
 ## Laudos dos especialistas
@@ -89,6 +91,7 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 - Valores em R$ mil, percentuais com 1 casa, sempre com o período.
 - A parte de cima (até "Ação do cliente") cabe em ~15 linhas: é o que se lê antes da reunião. A profundidade fica nos laudos, com as tabelas de SKUs completas, sem resumir em uma linha.
 - Estoque: separe sempre **sem venda em 90 dias** de **excesso** (cobertura acima de 180 dias). "Parado" é só o primeiro.
+- O laudo de Reuniões vem primeiro entre os laudos: é o contexto do que foi combinado.
 - Baixo giro vem logo depois do Estoque, sempre: giro por fornecedor, grade desbalanceada e SKUs a caminho do excesso. Não some com o parado.
 - Mande na resposta o painel e a parte de cima de cada cartão; diga que os laudos completos estão em Have > Análises da IA.
 
@@ -100,6 +103,6 @@ No modo manhã e no modo uma reunião, salve **um cartão por cliente** com `sal
 No modo acompanhamento, salve só quando houver alerta novo (`tipo` `rotina_diaria`, título "Alerta <hh:mm>"). Se a gravação falhar, avise em uma linha e siga.
 
 ## Regras
-- Nos dados da empresa, só leitura. A única gravação é `salvar_analise`. Não envie e-mail, não convide ninguém e não altere a agenda.
+- Nos dados da empresa e no Notion, só leitura. A única gravação é `salvar_analise`. Não envie e-mail, não convide ninguém e não altere a agenda.
 - Não guarde dados de cliente em memória ou arquivos.
 - Sem reunião com cliente hoje: mande uma linha ("Nenhuma reunião com cliente hoje") e os alertas dos clientes que tiveram reunião nos últimos 7 dias, se houver.

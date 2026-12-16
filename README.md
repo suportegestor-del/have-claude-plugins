@@ -4,9 +4,9 @@ Marketplace de plugins da Have. Hoje tem um plugin: **have-consultor**.
 
 ## O que vem no `have-consultor`
 - **Conector Have Gestor** (lê os dados sem alterá-los; só grava o texto das análises prontas, na tela Análises da IA). Na primeira vez o Claude pede login: entre com o seu usuário do Have. A empresa do login é a empresa analisada.
-- **Agentes**: vendas, margem, fluxo de caixa, compras, estoque, baixo giro, S&OP, contábil e resumo executivo.
+- **Agentes**: vendas, margem, fluxo de caixa, compras, estoque, baixo giro, S&OP, contábil, reuniões do cliente no Notion e resumo executivo.
 - **Orquestrador**: `/have-consultor:diagnostico [período] [foco]` roda os agentes em paralelo e fecha com o resumo executivo.
-- **Atalhos**: `/have-consultor:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:giro`, `:sop`, `:contabil`, `:resumo`.
+- **Atalhos**: `/have-consultor:vendas`, `:margem`, `:fluxo-caixa`, `:compras`, `:estoque`, `:giro`, `:reunioes`, `:sop`, `:contabil`, `:resumo`.
 - **Skills** (funcionam também no claude.ai e no app): dicionário de dados (`have-dados`), uma por área, `have-diagnostico`, `have-resumo-executivo`, `have-graficos` (padrão visual Have) e `have-apresentacao` (relatório/deck).
 
 ## Instalar
