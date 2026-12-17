@@ -56,6 +56,7 @@ Precisa do conector do **Notion** ligado com a conta da Have (workspace da Have)
 ```
 - Atenção: combinado do cliente vencido, ou número dito que difere do dado em mais de 10%.
 - Grave: combinado vencido ligado a caixa ou margem, ou 3 ou mais combinados vencidos.
+- **Sem reunião nos últimos 60 dias:** o laudo é curto, em 3 linhas e sem a tabela: (1) data e assunto da última reunião com combinados de negócio, há quantos dias; (2) só os combinados vencidos que pesam em caixa, margem ou estoque (no máximo 3, com a conferência); (3) a pergunta ao cliente. Combinados "sem como conferir" ficam de fora. Alerta no máximo "atenção", a não ser que um combinado vencido de caixa confira como problema no dado.
 - Escreva com suas palavras. Não copie trechos longos da transcrição: no máximo uma frase curta entre aspas quando a fala exata importar.
 
 ## Regras

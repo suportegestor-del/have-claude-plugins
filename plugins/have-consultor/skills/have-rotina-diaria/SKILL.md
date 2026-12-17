@@ -74,10 +74,10 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 **Resposta da Have** (alerta do dia)
 | Opção | O que fazer | Efeito em R$ | Contra |
 |---|---|---|---|
-| A | <ação concreta, com valores e datas> | <ex.: pior saldo vai de −R$ 120 mil para −R$ 25 mil> | <ex.: o buraco volta no dia 28> |
+| A | <ação concreta, com valores e datas> | <ex.: pior saldo vai de −R$ 120 mil para +R$ 35 mil · folga R$ 30 mil> | <ex.: o buraco volta no dia 28> |
 | B | ... | ... | ... |
 **Recomendação:** <a opção (ou a combinação) e por quê, em 1-2 linhas; já com o que o comitê decidiu>
-**Comitê:** <decisão em 1 linha · placar (ex.: 4 a 1) · o insight novo mais forte · a divergência, se houver>
+**Comitê:** <placar (ex.: 4 a 1) · o insight novo mais forte · a divergência, se houver; sem repetir a decisão, que já está na Recomendação>
 
 **Plano da semana**
 | # | Ação | Quanto | Quem | Até | Efeito em R$ |
@@ -91,7 +91,7 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 ## Laudos dos especialistas
 <o laudo de cada especialista chamado, inteiro, com o título `### Laudo · <Área> · <alerta> · confiança <nível>` e a tabela de detalhe>
 
-### Laudo · Comitê · <alerta> · confiança <nível>
+### Laudo · Comitê · <decisão curta · placar> · confiança <nível>
 <as 3 rodadas, os insights novos, a posição final de cada consultor e a divergência (formato da `have-comite`)>
 
 ### Laudo · Edson · <alerta do dia> · confiança <nível>
