@@ -10,7 +10,7 @@ Leia antes `have-dados`.
 ## Regras do app (DASH S&OP)
 - **Valor do estoque (igual ao card do DASH S&OP)** = `SUM(estoque_consolidado."Estoque Base" × custo)`, somando todas as origens e apelidos; custo = `cadastros_sku.custo_estoque_atual` → `"Custo Un"` (por depósito quando a empresa tiver custo por depósito).
 - **Por unidade:** filtre pelos apelidos/origens da unidade (`subempresa_origens`).
-- Cobertura (dias) = estoque ÷ demanda diária. Estoque e demanda vêm do motor em `ponto_pedido` (1 linha por SKU). Faixas: 0-30, 31-60, 61-90, 91-180, 181-360, >360.
+- Cobertura (dias) = estoque ÷ demanda diária. Estoque e demanda vêm do motor em `ponto_pedido` (1 linha por SKU). Use sempre essa demanda para excesso e parado, em todas as rodadas (régua da `have-ficha-edson`); não troque pela média do snapshot. Faixas: 0-30, 31-60, 61-90, 91-180, 181-360, >360.
 - Ruptura = alerta em (`RUPTURA IMINENTE`, `PEDIR AGORA`). Excesso = alerta `EXCESSO`.
 
 ## Cuidado: estoque espelhado

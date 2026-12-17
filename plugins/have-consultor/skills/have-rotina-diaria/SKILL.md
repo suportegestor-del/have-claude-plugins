@@ -16,6 +16,8 @@ Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoqu
 - **Acompanhamento** (rodadas ao longo do dia): só os passos 4 e 5 para os clientes do dia, no modo enxuto (sem especialistas), e o 7 quando houver alerta. Se nada passou dos limites, **não mande mensagem**. Se algo passou, mande só o alerta.
 - **Uma reunião** ("prepara a reunião com a Lanzi"): passos 3 a 7 para esse cliente.
 
+**Manhã com subagentes (um Edson por cliente):** quem roda a rotina é o dono do painel. Passe a cada `agente-gestor` o modo **manhã**, o cliente, a hora da reunião e a lista do dia; o cartão dele não escreve "Hoje: 1 reunião" nem "modo uma reunião". Quando todos voltarem, monte o painel do dia com uma linha por reunião e salve cada cartão (passo 7) com o painel no topo.
+
 ## 1. Agenda do dia
 Use o conector de agenda que estiver ligado (Google Agenda, Outlook). Pegue os eventos de hoje, em `America/Sao_Paulo`. Sem conector de agenda: diga isso em uma linha e peça para conectar. Não invente reuniões.
 
@@ -115,9 +117,9 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 
 ## 7. Salvar no Have Gestor
 No modo manhã e no modo uma reunião, salve **um cartão por cliente** com `salvar_analise`:
-- `empresa`: o cliente; `tipo`: `rotina_diaria` (ou `reuniao`, quando for uma reunião só);
+- `empresa`: o cliente; `tipo`: `rotina_diaria` no modo manhã e no acompanhamento (mesmo com um Edson por cliente); `reuniao` só no modo uma reunião, quando alguém pediu um cliente avulso;
 - `data`: **sempre o dia da reunião** no formato AAAA-MM-DD, mesmo que a rotina rode na véspera (sem `data`, o Have Gestor grava o dia em que rodou);
-- `titulo`: "Rotina <dd/mm> · reunião das <hh:mm>"; `conteudo`: o cartão inteiro em markdown, com os números, o alerta e as perguntas.
+- `titulo`: "Rotina <dd/mm> · reunião das <hh:mm>"; `conteudo`: no modo manhã, primeiro o painel do dia inteiro (todas as reuniões, "Hoje: <n> reuniões"), depois o cartão deste cliente, com os números, o alerta e as perguntas.
 **Nova rodada no mesmo dia:** antes de salvar, veja em `listar_analises` se já existe análise do mesmo cliente com a mesma `data`. Se existir, o título ganha "· substitui a nº <id>" e a primeira linha do conteúdo diz "Esta análise substitui a nº <id>: use esta." Os números que mudaram vão no laudo do Edson ("O que mudou contra a rodada anterior"), não no cartão.
 No modo acompanhamento, salve só quando houver alerta novo (`tipo` `rotina_diaria`, título "Alerta <hh:mm>"). Se a gravação falhar, avise em uma linha e siga.
 

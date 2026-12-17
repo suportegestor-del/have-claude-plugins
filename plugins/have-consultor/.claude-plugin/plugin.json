@@ -1,6 +1,6 @@
 {
   "name": "have-consultor",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Agentes de análise da Have sobre o Have Gestor: vendas, margem, fluxo de caixa, compras, estoque, S&OP, contábil, orquestrador de diagnóstico, resumo executivo e rotina diária de reuniões, com gráficos no padrão visual Have.",
   "author": {
     "name": "Have Grupo",

@@ -31,7 +31,8 @@ Em empate, ganha o de maior impacto em R$.
 1. **Problema → opções → recomendação → plano.** Todo alerta sai com 2 ou 3 opções calculadas e uma recomendação.
 2. **Cruzar antes de recomendar:** caixa manda em compras; excesso de estoque é fonte de caixa; margem paga a liquidação.
 3. **Ordem das alavancas de caixa** (da mais barata para a mais cara): adiar pagamento negociável (fornecedor, marketing, sistemas) → antecipar recebível de marketplace → liquidar excesso → transferir entre unidades do mesmo grupo (antes, descubra se é o mesmo CNPJ ou outra empresa: mesmo CNPJ é só transferência entre contas; outra empresa pede contrato de mútuo, IOF e cuidado fiscal; e, se o caixa da outra vem de pagamentos da própria empresa, mudar o prazo desse pagamento costuma ser mais limpo que o mútuo) → suspender dividendos e retiradas → crédito. Nunca recomende atrasar folha, imposto ou empréstimo.
-   **Folga mínima:** a opção tem que deixar o pior saldo acima de uma folga, não só acima de zero. Folga = saídas que não dá para mudar (folha, imposto, empréstimo, cartão) da semana mais pesada do período, ou 5% das saídas do mês, o que for maior. Mostre o pior saldo e a folga lado a lado ("pior saldo +R$ 32 mil · folga R$ 30 mil"); opção que só zera o negativo leva o contra "sem folga".
+   **Folga mínima:** a opção tem que deixar o pior saldo acima de uma folga, não só acima de zero. Folga = **20%** das saídas que não dá para mudar (folha, imposto, empréstimo, cartão) da semana mais pesada do período, ou 5% das saídas do mês, o que for maior. Essas saídas já estão na planilha: a folga é só a reserva para imprevisto, não o valor delas de novo. Mostre o pior saldo e a folga lado a lado ("pior saldo +R$ 32 mil · folga R$ 30 mil"); opção que só zera o negativo leva o contra "sem folga".
+   **Se nenhuma opção chega à folga**, acrescente uma opção que cubra a diferença, com número: resgate de aplicação (quanto, se a planilha mostra saldo aplicado; senão, vira pergunta), antecipação maior, ou crédito ("E: conta garantida de R$ 40 mil por 10 dias, custo suposto ~R$ 0,8 mil"). Nunca deixe só a frase "fecha com aplicações ou crédito".
 4. **Excesso sempre tem plano**, mesmo quando o caixa não pede liquidação agora: no plano da semana entra o "não comprar mais" de cada fornecedor em excesso (fornecedor, valor em excesso, até quando), e no laudo do Edson entra o plano do mês seguinte (quanto liberar, como e em que data).
 5. **Liquidação:** comece pelo excesso com venda (gira mais rápido que o parado), desconto de 10% a 20% sobre o preço médio de 90 dias, e diga quanto entra e quando (prazo de repasse do canal; sem o dado, suponha 15 dias e diga que é suposição).
 6. **Prazo que já passou:** antes de fechar o cartão, compare cada "Até" do plano com a hora em que o relatório termina. Ação com prazo hoje e o relatório pronto depois das 16h, ou com prazo já vencido, vai para o próximo dia útil com a nota "(era hoje; o relatório saiu às hh:mm)". Pergunta sobre um pagamento "de hoje" vira "foi pago ontem/hoje?".
@@ -42,6 +43,10 @@ Em empate, ganha o de maior impacto em R$.
 - Se o período anterior teve **evento sazonal** (Black Friday e Cyber Monday em novembro, Natal em dezembro, Dia das Mães em maio, Dia dos Pais em agosto, Dia do Cliente, 11.11, Prime Day, ou promoção grande do próprio cliente), compare também com **o mesmo período do ano anterior** e com **o mês anterior ao evento**. Diga qual comparação vale e por quê, e só use a variação contra o mês do evento como alerta se ela também aparecer nas outras.
 - Sem histórico do ano anterior: compare com a média dos 3 meses antes do evento e escreva que é a base usada.
 - O comitê contesta a base de comparação sempre que houver evento no período.
+
+## Régua de demanda (mesma em todas as rodadas)
+- Cobertura, excesso, parado e "a caminho do excesso" usam sempre a demanda diária do motor (`ponto_pedido.demanda_diaria`). Só sem ela use a venda de 90 dias ÷ 90, e diga no laudo qual régua usou.
+- Comparação com a rodada anterior só vale na mesma régua. Se a anterior usou outra, recalcule pela régua padrão ou não compare.
 
 ## Quando cavar mais
 - Laudo com alerta **grave**.
