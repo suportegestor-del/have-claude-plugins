@@ -49,7 +49,8 @@ Cada consultor fecha a posição: **concorda**, **concorda com ajuste** (qual) o
 Depois o Edson, como moderador, escreve a **decisão do comitê**: a recomendação final (pode ser diferente da inicial), o placar de votos, o que mudou e a divergência que ficou.
 
 ## Regras do debate
-- Ninguém concorda com tudo. Se as 5 notas da rodada 1 forem 5, a rodada 2 é obrigatória do mesmo jeito: o Dono procura o ponto mais fraco.
+- A rodada 2 é obrigatória: todos procuram o ponto mais fraco, inclusive o Dono. Mas o **voto da rodada 3 é livre**: "discorda" só vale com uma objeção com número que mude uma ação (valor, data, dono ou ordem). Sem isso, o consultor concorda ou concorda com ajuste. **5 a 0 é um resultado válido** e não precisa de divergência inventada.
+- O Dono não vota contra por papel. Se o ponto dele é de longo prazo e não muda a ação desta semana, ele concorda e o ponto vai para "Dúvidas abertas" ou para o plano do mês seguinte.
 - Toda fala tem número dos laudos ou uma suposição escrita como suposição. Opinião sem número não conta.
 - Contestar a ideia, nunca repetir o laudo. Fala curta: até 3 linhas por consultor por rodada.
 - Insight bom é o que **muda uma ação**: outra ordem, outro canal, outro valor, outro dono, um risco que ninguém viu. Repetir o alerta não é insight.

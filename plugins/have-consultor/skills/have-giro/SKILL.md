@@ -3,6 +3,8 @@ name: have-giro
 description: Análise de baixo giro no Have Gestor — giro do estoque (vezes por ano e dias) por fornecedor e curva, SKUs a caminho de virar excesso (cobertura 91 a 180 dias), SKUs desacelerando e grade desbalanceada (tamanho, cor ou modelo comprado fora da proporção da venda). Use quando o consultor perguntar sobre giro, baixo giro, produto que gira pouco, grade, mix de tamanhos, "o que está ficando parado" ou como parte da rotina diária.
 ---
 
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+
 # Baixo giro
 
 Leia antes `have-dados` e `have-estoque`.

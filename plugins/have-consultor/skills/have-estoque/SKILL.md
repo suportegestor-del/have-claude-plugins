@@ -3,6 +3,8 @@ name: have-estoque
 description: Análise de estoque no Have Gestor — valor do estoque, cobertura em dias, ruptura, excesso, produtos parados (sem venda), estoque por curva ABC, por unidade e histórico mensal. Use quando o consultor perguntar sobre estoque, capital parado, cobertura, giro, ruptura, excesso ou produtos encalhados.
 ---
 
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+
 # Estoque
 
 Leia antes `have-dados`.

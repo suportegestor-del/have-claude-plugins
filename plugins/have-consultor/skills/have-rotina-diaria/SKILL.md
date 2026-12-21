@@ -1,6 +1,6 @@
 ---
 name: have-rotina-diaria
-description: Rotina diária automática da Have — lê a agenda do dia, acha as reuniões com clientes do Have Gestor, prepara cada reunião (3 números, 1 alerta, 2 perguntas), guarda cada análise no Have Gestor e monta um painel que se lê em 10 segundos; ao longo do dia, só avisa quando algo sai da linha. Use quando pedirem "rotina Have", "rotina diária", "prepara minhas reuniões", "briefing da manhã", "o que tenho hoje com clientes", em tarefas agendadas (Claude Duet, tarefas recorrentes) ou quando o pedido for só "rode a rotina".
+description: Rotina diária automática da Have — lê a agenda do dia, acha as reuniões com clientes do Have Gestor, prepara cada reunião (3 números, 1 alerta, 2 perguntas), guarda cada análise no Have Gestor e monta um painel que se lê em 10 segundos; ao longo do dia, só avisa quando algo sai da linha. Use quando pedirem "rotina Have", "rotina diária", "prepara minhas reuniões", "briefing da manhã", "o que tenho hoje com clientes", em tarefas agendadas (Claude Duet, tarefas recorrentes) ou quando o pedido for só "rode a rotina". Também para pedidos gerais sobre um cliente ("analisa a <cliente>", "como está a <cliente>"): modo uma reunião, completo e salvo.
 ---
 
 # Rotina diária Have

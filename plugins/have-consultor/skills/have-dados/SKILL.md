@@ -7,6 +7,9 @@ description: Dicionário de dados e regras gerais do banco de uma empresa no Hav
 
 O conector **have-gestor** dá acesso **de leitura** ao banco da empresa (a do login, ou as empresas liberadas nele). Ferramentas de dados: `listar_tabelas`, `descrever_tabela`, `consultar_sql`. Ferramentas de análises: `listar_analises` (análises salvas antes) e `salvar_analise` (guarda o texto de uma análise pronta no Have Gestor; só use quando a skill ou o usuário pedir).
 
+## Pedido geral de um cliente → Edson
+Se o pedido for uma análise geral de um cliente ("analisa a Empresa X", "faz uma análise da X", "como está a X", "prepara a reunião com a X"), e não de uma área só (vendas, estoque…), não responda com uma skill de área: rode o `agente-gestor` (ou a skill `have-rotina-diaria` no modo uma reunião, se não houver subagentes), no modo completo, e salve com `salvar_analise`. Skill de área é só para pergunta de uma área.
+
 ## Antes de tudo
 1. Descubra a empresa: a primeira resposta do conector informa "Empresa conectada: X". Diga ao usuário qual empresa está analisando.
 2. Rode `listar_tabelas` uma vez. Nem toda empresa tem todas as tabelas: **tabela ausente ou vazia = "sem dado", nunca R$ 0**.

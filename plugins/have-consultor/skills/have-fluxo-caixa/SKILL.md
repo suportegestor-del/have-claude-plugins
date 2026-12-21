@@ -3,6 +3,8 @@ name: have-fluxo-caixa
 description: Análise de fluxo de caixa no Have Gestor — saldo e movimentação diária da planilha de fluxo de caixa do cliente, contas a pagar por vencimento, parcelas de compras a vencer e recebimentos projetados das vendas. Use quando o consultor perguntar sobre caixa, saldo, capital de giro, contas a pagar, vencimentos, recebíveis ou "vai faltar dinheiro?".
 ---
 
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+
 # Fluxo de caixa
 
 Leia antes `have-dados`. O módulo antigo de extrato bancário (`caixa_*`) foi **desativado**: não use essas tabelas. Hoje o caixa vem de 4 fontes; **cheque quais têm dado** antes de concluir:

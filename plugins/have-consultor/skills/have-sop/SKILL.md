@@ -3,6 +3,8 @@ name: have-sop
 description: Análise de S&OP no Have Gestor — previsão de vendas (forecast) × realizado, acurácia da previsão, meta do mês, desvios por SKU e canal, estoque de segurança e plano de reposição. Use quando o consultor perguntar sobre previsão, forecast, meta, acurácia, S&OP, planejamento de demanda ou "vamos bater a meta?".
 ---
 
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+
 # S&OP (previsão × realizado)
 
 Leia antes `have-dados`.
