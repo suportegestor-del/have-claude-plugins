@@ -14,7 +14,7 @@ Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoqu
 ## Modo
 - **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 7, entrega completa, com o Edson comandando a equipe no passo 4.
 - **Acompanhamento** (rodadas ao longo do dia): só os passos 4 e 5 para os clientes do dia, no modo enxuto (sem especialistas), e o 7 quando houver alerta. Se nada passou dos limites, **não mande mensagem**. Se algo passou, mande só o alerta.
-- **Uma reunião** ("prepara a reunião com a Lanzi"): passos 3 a 7 para esse cliente.
+- **Uma reunião** ("prepara a reunião com a Empresa X"): passos 3 a 7 para esse cliente.
 
 **Manhã com subagentes (um Edson por cliente):** quem roda a rotina é o dono do painel. Passe a cada `agente-gestor` o modo **manhã**, o cliente, a hora da reunião e a lista do dia; o cartão dele não escreve "Hoje: 1 reunião" nem "modo uma reunião". Quando todos voltarem, monte o painel do dia com uma linha por reunião e salve cada cartão (passo 7) com o painel no topo.
 

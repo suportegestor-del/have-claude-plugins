@@ -33,7 +33,7 @@ A skill `have-rotina-diaria` roda sozinha todo dia: lê a agenda, acha as reuni�
 3. Em **Agendados**, crie duas tarefas:
    - Todo dia útil às 7h: `Rode a rotina diária Have.`
    - Todo dia útil, a cada 3 horas, das 10h às 18h: `Rode a rotina diária Have em modo acompanhamento.`
-4. Para o Duet reconhecer o cliente, o nome da empresa precisa estar no título ou na descrição da reunião (ex.: "Reunião Lanzi").
+4. Para o Duet reconhecer o cliente, o nome da empresa precisa estar no título ou na descrição da reunião (ex.: "Reunião Empresa X").
 
 No Claude Code, o mesmo roda com `/have-consultor:rotina`.
 

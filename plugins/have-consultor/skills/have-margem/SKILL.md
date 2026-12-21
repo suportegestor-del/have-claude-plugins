@@ -17,7 +17,7 @@ Leia antes `have-dados`. Os números devem bater com as telas **Margens > DRE** 
 - **MC % = MC ÷ ROL.** MB % = MB ÷ ROL.
 - Conferência: se |MB + Comissões + Frete − MC| > R$ 1 no período, avise "MC divergente".
 - Faixas de margem (ranking de SKU): boa ≥ 30%, ruim < 10%, negativa < 0%.
-- Custo da MGU (e outras com custo do sistema do cliente) já vem sobrescrito no CMV: não ajuste.
+- Em empresas com custo vindo do sistema do cliente, o custo já vem sobrescrito no CMV: não ajuste.
 
 ## Consultas
 **1. Cascata do período**
