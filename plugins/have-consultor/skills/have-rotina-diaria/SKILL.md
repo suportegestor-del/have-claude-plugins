@@ -9,7 +9,7 @@ Feita para rodar **sozinha**, numa tarefa agendada (ex.: Claude Duet, todo dia �
 
 Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-giro`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`. Reuniões do cliente no Notion: `have-reunioes`.
 
-**Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver ou eles não carregarem (claude.ai, Duet sem subagentes), siga a lista de execução da `have-analise-cliente` para cada cliente: faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
+**Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver ou eles não carregarem (app na web, Duet sem subagentes), siga a lista de execução da `have-analise-cliente` para cada cliente: faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
 
 ## Modo
 - **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 7, entrega completa, com o Edson comandando a equipe no passo 4.
@@ -76,15 +76,15 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 **Resposta da Have** (alerta do dia)
 | Opção | O que fazer | Efeito em R$ | Contra |
 |---|---|---|---|
-| A | <ação concreta, com valores e datas> | <ex.: pior saldo vai de −R$ 120 mil para +R$ 35 mil · folga R$ 30 mil> | <ex.: o buraco volta no dia 28> |
+| A | <ação concreta, com valores e datas> | <exemplo — pior saldo vai de −R$ 120 mil para +R$ 35 mil · folga R$ 30 mil> | <exemplo — o buraco volta no dia 28> |
 | B | ... | ... | ... |
-**Recomendação:** <a opção (ou a combinação) e por quê, em 1-2 linhas; já com o que o comitê decidiu>
+**Recomendação:** <opção (ou combinação) e por quê, em 1-2 linhas; já com o que o comitê decidiu>
 **Comitê:** <placar (ex.: 4 a 1) · o insight novo mais forte · a divergência, se houver; sem repetir a decisão, que já está na Recomendação>
 
 **Plano da semana**
 | # | Ação | Quanto | Quem | Até | Efeito em R$ |
 |---|---|---|---|---|---|
-| 1 | <ex.: liquidar os 3 SKUs de maior excesso com 15% de desconto no marketplace> | 450 un · R$ 80 mil em estoque | comercial | 22/12 | entra ~R$ 60 mil em 15 dias |
+| 1 | <exemplo — liquidar os 3 SKUs de maior excesso com 15% de desconto no marketplace> | 450 un · R$ 80 mil em estoque | comercial | 22/12 | entra ~R$ 60 mil em 15 dias |
 
 **Números de apoio:** <3 linhas, cada uma com período e comparação>
 **Confirmar com o cliente:** <até 2 perguntas, só o que o dado não responde>
@@ -100,9 +100,9 @@ Primeiro o **painel de 10 segundos**, depois um cartão por reunião, na ordem d
 **O que mudou contra a rodada anterior:** <só se houver outra análise do mesmo cliente no mesmo dia>
 **Plano do excesso (mês seguinte):** <quanto liberar, como, até quando>
 **Somas conferidas:** <1-2 linhas>
-**Cruzamentos:** <ex.: caixa negativo → compra só da curva A em ruptura (R$ 18 mil); excesso de R$ 700 mil → fonte de caixa>
+**Cruzamentos:** <exemplo — caixa negativo → compra só da curva A em ruptura (R$ 18 mil); excesso de R$ 700 mil → fonte de caixa>
 **Cavar mais:** <cada rodada: o que não fechava → o que se descobriu>
-**Não chamados:** <especialista: motivo>
+**Não chamados:** <especialista e motivo>
 **Para a Have:** <ações internas: integrações, cadastros, correções de dado; não vão para o cliente>
 ```
 - **Resposta antes de pergunta.** O que dá para calcular, o Edson calcula e recomenda; não devolve ao cliente como pergunta. Errado: "qual pagamento dá para adiar?". Certo: "adiar o marketing (R$ 70 mil) e o fornecedor X (R$ 30 mil) leva o pior saldo de −R$ 120 mil para −R$ 20 mil; o resto vem da liquidação do excesso".

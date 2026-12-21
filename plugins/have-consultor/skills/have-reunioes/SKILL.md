@@ -10,11 +10,11 @@ Precisa do conector do **Notion** ligado com a conta da Have (workspace da Have)
 ## Onde ficam
 - **Clientes** (banco): uma página por cliente (ex.: "Empresa X Comércio"), com Status, Contato Principal, Consultor e Data de Início. Dentro dela há a lista das transcrições e a dos documentos daquele cliente.
 - **Central de transcrições** (banco): uma página por reunião. Campos úteis: `Assunto` (título, já traz a data), `Clientes` (relação com o banco Clientes), `Date`, `Criado em`, `Resumo`, `Summary`, `Produto / Objetivo`. O corpo tem as notas da reunião (pontos, decisões, próximos passos, caixas `[ ]` de tarefa) e a transcrição.
-- **Reuniões HAVE.CFO** (banco de reuniões internas, ex.: HAVE WEEKLY): às vezes falam do cliente. Use só se o cliente não tiver reunião própria nos últimos 30 dias.
+- **Reuniões HAVE CFO** (banco de reuniões internas, ex.: HAVE WEEKLY): às vezes falam do cliente. Use só se o cliente não tiver reunião própria nos últimos 30 dias.
 
 ## Passo a passo (só leitura)
 1. **Achar o cliente:** busque o nome do cliente no Notion (`search`). Fique com a página cujo caminho é "Clientes". O nome no Notion pode ter erro de digitação ou ser a razão social: compare ignorando acento, caixa e palavras como "Comércio", "Ltda".
-2. **Achar o banco de reuniões:** o resultado da busca de uma reunião traz o `parent_data_source_url` da Central de transcrições (`collection://...`). Se não aparecer, busque "Central de transcrições" e abra (`fetch`) para pegar o endereço.
+2. **Achar o banco de reuniões:** o resultado da busca de uma reunião traz o `parent_data_source_url` da Central de transcrições (o endereço do banco no Notion). Se não aparecer, busque "Central de transcrições" e abra (`fetch`) para pegar o endereço.
 3. **Listar as reuniões** com `query-data-sources` em modo `rows`, ordenando por `Criado em` decrescente, `limit` 10, e filtro **OU**:
    - `Clientes` contém a página do cliente (`relation_contains`);
    - `Assunto` contém o nome curto do cliente (`string_contains`, ex.: "empresa x").

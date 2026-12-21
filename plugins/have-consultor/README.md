@@ -15,10 +15,7 @@ Agentes de análise para **clientes e consultores do Have Gestor**, a plataforma
 
 ## Como instalar
 - **Claude (web e app):** procure "Have Consultor" em Personalizar → Plugins e clique em Instalar.
-- **Claude Code:**
-  ```
-  /plugin install have-consultor --marketplace suportegestor-del/have-claude-plugins
-  ```
+- **Claude Code:** procure "Have Consultor" no gerenciador de plugins e adicione por lá.
 
 ## Como conectar
 1. Instale o plugin.
@@ -45,15 +42,15 @@ No Claude Code, o mesmo roda com `/have-consultor:rotina`.
 - "Monta um resumo executivo de uma página para a reunião com o dono."
 
 ## Dados e segurança
-- O conector **have-gestor** (`https://have-gestor-api-suportegestor-3031.vercel.app/mcp`) é operado pela Have, usa OAuth com o login do Have Gestor e **lê** os dados da empresa sem poder alterá-los: as consultas de escrita são bloqueadas no banco, com limite de 500 linhas e 30 segundos por consulta. A única gravação é `salvar_analise`, que guarda o texto de uma análise pronta no Have Gestor (tela Análises da IA), separado dos dados da empresa. A análise completa de cliente, o diagnóstico e a rotina diária são salvos automaticamente; para não salvar, basta dizer no pedido.
+- O conector **have-gestor** é operado pela Have (o endereço dele aparece na página do plugin, em Segurança e acesso), usa OAuth com o login do Have Gestor e **lê** os dados da empresa sem poder alterá-los: as consultas de escrita são bloqueadas no banco, com limite de 500 linhas e 30 segundos por consulta. A única gravação é `salvar_analise`, que guarda o texto de uma análise pronta no Have Gestor (tela Análises da IA), separado dos dados da empresa. A análise completa de cliente, o diagnóstico e a rotina diária são salvos automaticamente; para não salvar, basta dizer no pedido.
 - Cada conexão vê somente a empresa do usuário que fez login. O administrador da empresa pode ver e revogar conexões no Have Gestor (Configurações → Conectar IA), e toda consulta fica registrada em log de auditoria.
 - O plugin não guarda dados, não envia dados para outros serviços além do conector declarado e não executa código local. Skills, agentes e comandos são apenas instruções em texto.
 
 ## Suporte
-Abra uma issue em https://github.com/suportegestor-del/have-claude-plugins/issues ou fale com o seu consultor Have.
+Abra uma issue no repositório do plugin ou fale com o seu consultor Have.
 
 ---
 
 **English summary.** Have Consultor gives Have Gestor customers and consultants analysis agents (sales, margin, cash flow, purchasing, inventory, S&OP, accounting) plus an orchestrated diagnosis and an executive summary. It connects to the OAuth-protected Have Gestor connector, which reads company data without changing it and can only save finished analysis text back to Have Gestor (salvar_analise), and requires an active Have Gestor account; each connection only sees the company of the signed-in user.
 
-Licença: proprietária, veja [LICENSE](LICENSE).
+Licença: proprietária, veja o arquivo LICENSE do plugin.

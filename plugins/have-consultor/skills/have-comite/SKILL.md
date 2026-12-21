@@ -62,7 +62,7 @@ Depois o Edson, como moderador, escreve a **decisão do comitê**: a recomendaç
 ## Saída (laudo)
 ```
 ### Laudo · Comitê · <decisão em até 6 palavras · placar, ex.: "B + D · 4 a 1"> · confiança <alta | média | baixa>
-**Decisão do comitê:** <a recomendação final em 1-2 frases, com R$ e prazo> · placar <ex.: 4 a 1>
+**Decisão do comitê:** <recomendação final em 1-2 frases, com R$ e prazo> · placar <votos, como 4 a 1>
 **O que mudou em relação ao Edson:** <o que o debate trocou, ou "nada: recomendação confirmada">
 
 **Insights novos**

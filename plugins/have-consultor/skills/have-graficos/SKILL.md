@@ -1,13 +1,13 @@
 ---
 name: have-graficos
-description: Padrão de gráficos e visualização da Have — paleta, tipografia, escolha do tipo de gráfico, KPIs e cascata, no estilo visual do Have Gestor. Use SEMPRE que for criar gráfico, dashboard, KPI, tabela visual ou relatório com gráficos a partir de dados do Have (HTML, SVG, Chart.js, matplotlib, artifact, PPTX ou PDF).
+description: Padrão de gráficos e visualização da Have — paleta, tipografia, escolha do tipo de gráfico, KPIs e cascata, no estilo visual do Have Gestor. Use SEMPRE que for criar gráfico, dashboard, KPI, tabela visual ou relatório com gráficos a partir de dados do Have (página HTML, SVG, imagem, artifact, PPTX ou PDF).
 ---
 
 # Gráficos no padrão Have
 
 Visual limpo, estilo macOS, igual ao Have Gestor. Se a skill `dataviz` estiver disponível, use o método dela (escolha da forma, validação de cores) com **esta paleta**.
 
-## Tokens (de `variables.css` do Have Gestor)
+## Tokens (os mesmos do Have Gestor)
 | Uso | Cor |
 |---|---|
 | Fundo da página | `#f5f5f7` |
@@ -43,16 +43,8 @@ Fonte: `-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Tex
 - Eixo Y de barras começa em zero. Sem 3D, sem sombra em barras, sem gradientes.
 - Acessível: contraste mínimo 4.5:1 para texto; não dependa só de cor (use rótulo ou ícone ▲▼).
 
-## Modelo HTML (Chart.js) para relatório/artifact
-```html
-<div style="background:#fff;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);padding:20px">
-  <div style="font:600 15px -apple-system,'Segoe UI',system-ui,sans-serif;color:#1d1d1f">Título com a conclusão</div>
-  <div style="font:12px -apple-system,'Segoe UI',system-ui,sans-serif;color:#6e6e73;margin-bottom:12px">Subtítulo · período</div>
-  <canvas id="g1" height="260"></canvas>
-</div>
-<script>
-Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
-Chart.defaults.color = '#6e6e73'; Chart.defaults.borderColor = 'rgba(0,0,0,0.06)';
-</script>
-```
-Para matplotlib: fundo branco, `axes.spines.top/right = False`, grade horizontal `#00000010`, cores acima.
+## Modelo do cartão de gráfico (página, relatório ou artifact)
+- Cartão branco com o raio e a sombra da tabela de tokens e 20px de respiro interno.
+- Título: 15px, peso 600, texto principal, com a conclusão. Subtítulo: 12px, texto secundário, com o período, 12px acima do gráfico.
+- Gráfico com cerca de 260px de altura; textos dos eixos na fonte do padrão, em `#6e6e73`; linhas de grade em `rgba(0,0,0,0.06)`.
+- Em imagem gerada por código (Python e afins): fundo branco, sem as bordas de cima e da direita, só a grade horizontal, bem clara, e as cores acima.

@@ -30,7 +30,7 @@ WITH s AS (SELECT sku, LEFT(REGEXP_REPLACE(UPPER(sku),'[^A-Z0-9]','','g'),5) rai
            WHERE data_snapshot=(SELECT MAX(data_snapshot) FROM estoque_snapshot_diario) AND quantidade>0 AND valor_estoque>0
            GROUP BY sku),
 copia AS (SELECT a.sku, a.raiz, a.v FROM s a
-          WHERE a.raiz !~ '^KIT' AND EXISTS (SELECT 1 FROM s b WHERE b.raiz=a.raiz AND b.sku<a.sku
+          WHERE a.raiz !~ '^KIT' AND EXISTS (SELECT 1 FROM s b WHERE b.raiz=a.raiz AND b.sku < a.sku
                 AND ABS(a.v-b.v) <= 0.03*GREATEST(a.v,b.v)))
 SELECT (SELECT ROUND(SUM(v)) FROM s) estoque_gestor, ROUND(SUM(v)) valor_em_copias,
        (SELECT ROUND(SUM(v)) FROM s) - COALESCE(ROUND(SUM(v)),0) estoque_sem_copias,
@@ -53,7 +53,7 @@ Com `kits_cadastrados` > 0 o motor já deduplica: só reporte se as cópias pass
 **Confiança:** alta | média | baixa
 **Módulos:** caixa <sim/não> · contábil <mês ou não> · meta <mês ou não>
 **Base de estoque para os outros:** <sem cópias | gestor>
-**Ação sugerida:** <ex.: cadastrar os kits TMCF04 e CV006 em Cadastros > Kits>
+**Ação sugerida:** <exemplo — cadastrar os kits TMCF04 e CV006 em Cadastros > Kits>
 
 **Detalhe:**
 | Fonte | Última data | Linhas | Situação |
