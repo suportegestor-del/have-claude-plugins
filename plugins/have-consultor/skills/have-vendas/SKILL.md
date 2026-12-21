@@ -3,7 +3,7 @@ name: have-vendas
 description: Análise de vendas no Have Gestor — faturamento, pedidos, ticket médio, crescimento, mix por canal, categoria e SKU, curva ABC e sazonalidade. Use quando o consultor perguntar sobre vendas, faturamento, canais, marketplaces, produtos que mais vendem ou tendência de vendas de uma empresa conectada pelo MCP have-gestor.
 ---
 
-> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para a skill `have-analise-cliente`, completa e salva no Have Gestor.
 
 # Vendas
 

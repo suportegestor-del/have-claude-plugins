@@ -3,7 +3,7 @@ name: have-contabil
 description: Análise contábil no Have Gestor a partir do balancete do contador (DFS) — DRE contábil, balanço, indicadores (liquidez, endividamento, rentabilidade, DuPont) e comparação com a DRE gerencial de vendas. Use quando o consultor perguntar sobre balancete, DRE contábil, balanço patrimonial, endividamento, liquidez, lucro líquido ou DuPont.
 ---
 
-> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para a skill `have-analise-cliente`, completa e salva no Have Gestor.
 
 # Contábil (DFS)
 

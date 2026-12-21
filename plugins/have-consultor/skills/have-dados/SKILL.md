@@ -5,10 +5,10 @@ description: Dicionário de dados e regras gerais do banco de uma empresa no Hav
 
 # Have Gestor — dicionário de dados e regras gerais
 
-O conector **have-gestor** dá acesso **de leitura** ao banco da empresa (a do login, ou as empresas liberadas nele). Ferramentas de dados: `listar_tabelas`, `descrever_tabela`, `consultar_sql`. Ferramentas de análises: `listar_analises` (análises salvas antes) e `salvar_analise` (guarda o texto de uma análise pronta no Have Gestor; só use quando a skill ou o usuário pedir).
+O conector **have-gestor** dá acesso **de leitura** ao banco da empresa (a do login, ou as empresas liberadas nele). Ferramentas de dados: `listar_tabelas`, `descrever_tabela`, `consultar_sql`. Ferramentas de análises: `listar_analises` (análises salvas antes) e `salvar_analise` (guarda o texto de uma análise pronta no Have Gestor). Análise geral de cliente e rotina diária são salvas sempre, sem perguntar; análise de uma área só, quando o usuário pedir.
 
 ## Pedido geral de um cliente → Edson
-Se o pedido for uma análise geral de um cliente ("analisa a Empresa X", "faz uma análise da X", "como está a X", "prepara a reunião com a X"), e não de uma área só (vendas, estoque…), não responda com uma skill de área: rode o `agente-gestor` (ou a skill `have-rotina-diaria` no modo uma reunião, se não houver subagentes), no modo completo, e salve com `salvar_analise`. Skill de área é só para pergunta de uma área.
+Se o pedido for uma análise geral de um cliente ("analisa a Empresa X", "faz uma análise da X", "como está a X", "prepara a reunião com a X"), e não de uma área só (vendas, estoque…), não responda com uma skill de área: siga a skill `have-analise-cliente`, do começo ao fim. Ela funciona sem subagentes e salva com `salvar_analise`. Skill de área é só para pergunta de uma área.
 
 ## Antes de tudo
 1. Descubra a empresa: a primeira resposta do conector informa "Empresa conectada: X". Diga ao usuário qual empresa está analisando.

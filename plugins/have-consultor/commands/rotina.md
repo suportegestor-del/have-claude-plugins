@@ -6,5 +6,5 @@ argument-hint: "[opcional: cliente, para preparar só uma reunião, ou 'acompanh
 Siga a skill `have-rotina-diaria`. Pedido: $ARGUMENTS
 
 - Vazio: modo manhã (agenda de hoje inteira).
-- Nome de um cliente: prepare só a reunião com esse cliente.
+- Nome de um cliente: siga a skill `have-analise-cliente` para esse cliente.
 - "acompanhamento": confira só os alertas dos clientes de hoje e fique em silêncio se nada passou dos limites.

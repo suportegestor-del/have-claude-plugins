@@ -3,7 +3,7 @@ name: have-compras
 description: Análise de compras no Have Gestor — o que comprar agora (ponto de pedido, ruptura iminente, sugestão de quantidade por fornecedor/marca), pedidos de compra em aberto, valor estimado das compras e impacto no caixa. Use quando o consultor perguntar o que comprar, sugestão de compra, ponto de pedido, fornecedores, pedidos em aberto ou risco de ruptura.
 ---
 
-> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para a skill `have-analise-cliente`, completa e salva no Have Gestor.
 
 # Compras
 
@@ -14,6 +14,7 @@ Leia antes `have-dados`. A sugestão oficial vem do motor de S&OP e está em `po
 - Quantidade sugerida = demanda diária × (lead time + ciclo de 30 dias) + ES − estoque livre − pedidos em aberto.
 - Lead time vem de `fornecedores_config` por marca (padrão 30 dias). Estoque real = livre + pedidos em aberto.
 - Alertas: `RUPTURA IMINENTE` (estoque real ≤ ES) · `PEDIR AGORA` (≤ PP) · `OK` · `EXCESSO` · `SEM MOVIMENTO` · `SEM DADOS` · `KIT`.
+- Antes de dar os dias até zerar da curva A, separe o que pode ser saldo-padrão (regra da `have-estoque`) e mostre o prazo com e sem ele.
 - Sugestões da tela = SKUs com `RUPTURA IMINENTE` ou `PEDIR AGORA`, agrupados por marca; marcas com ruptura primeiro.
 - Custo unitário: `COALESCE(cadastros_sku.custo_estoque_atual, cadastros_sku."Custo Un")`.
 - `confianca = 'SEM FORECAST'` = demanda pela média móvel de 90 dias (menos confiável).

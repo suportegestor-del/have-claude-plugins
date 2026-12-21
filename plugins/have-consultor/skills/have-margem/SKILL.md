@@ -3,7 +3,7 @@ name: have-margem
 description: Análise de margem no Have Gestor — DRE gerencial de vendas, cascata receita → margem bruta → margem de contribuição, MC% por canal, categoria e SKU, e vazamentos de margem (comissão, frete, imposto, custo). Use quando o consultor perguntar sobre margem, lucro por canal, rentabilidade de produtos, DRE gerencial, cascata ou "onde estou perdendo dinheiro".
 ---
 
-> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para a skill `have-analise-cliente`, completa e salva no Have Gestor.
 
 # Margem (DRE gerencial de vendas)
 

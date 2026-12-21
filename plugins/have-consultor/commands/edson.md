@@ -3,7 +3,9 @@ description: Agente gestor "Edson" — comanda os especialistas e monta o relat�
 argument-hint: "[opcional: cliente]"
 ---
 
-Rode o agente `agente-gestor` seguindo a skill `have-rotina-diaria` no modo completo. Pedido: $ARGUMENTS
+Pedido: $ARGUMENTS
 
-- Vazio: todas as reuniões com clientes de hoje (modo manhã).
-- Nome de um cliente: só esse cliente (modo uma reunião), mesmo sem reunião na agenda.
+- Nome de um cliente: siga a skill `have-analise-cliente` do começo ao fim, mesmo sem reunião na agenda.
+- Vazio: siga a skill `have-rotina-diaria` no modo manhã, com todas as reuniões com clientes de hoje.
+
+O `agente-gestor` e os especialistas podem ser usados se estiverem disponíveis. Se não carregarem, faça tudo em sequência com as skills.

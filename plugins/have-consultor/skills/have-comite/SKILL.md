@@ -54,7 +54,7 @@ Depois o Edson, como moderador, escreve a **decisão do comitê**: a recomendaç
 - Toda fala tem número dos laudos ou uma suposição escrita como suposição. Opinião sem número não conta.
 - Contestar a ideia, nunca repetir o laudo. Fala curta: até 3 linhas por consultor por rodada.
 - Insight bom é o que **muda uma ação**: outra ordem, outro canal, outro valor, outro dono, um risco que ninguém viu. Repetir o alerta não é insight.
-- Dinheiro entre empresas do grupo (mútuo, transferência, mudança de prazo entre elas): a Controladoria **sempre** contesta: é o mesmo CNPJ ou outra empresa? Há IOF, contrato, efeito fiscal? O caixa de uma vem da outra?
+- Dinheiro entre empresas do grupo (mútuo, transferência, mudança de prazo entre elas): a Controladoria **sempre** contesta: o dinheiro sai de uma e entra na outra, na mesma data? É o mesmo CNPJ ou outra empresa? Há IOF, contrato, efeito fiscal? O caixa de uma vem da outra?
 - A recomendação deixa o pior saldo acima da folga da ficha? Se não, o Caixa contesta.
 - Dado ruim não paralisa: a Controladoria diz qual decisão dá para tomar mesmo com o dado como está, e o que precisa ser confirmado antes de executar.
 - Nos dados da empresa, só leitura.

@@ -38,13 +38,14 @@ A skill `have-rotina-diaria` roda sozinha todo dia: lê a agenda, acha as reuni�
 No Claude Code, o mesmo roda com `/have-consultor:rotina`.
 
 ## Exemplos
+- "Faz uma análise da Empresa X." (análise completa, com comitê, salva no Have Gestor)
 - "Faz um diagnóstico de novembro."
 - "Onde estou perdendo margem no Mercado Livre?"
 - "O que preciso comprar esta semana e isso cabe no caixa?"
 - "Monta um resumo executivo de uma página para a reunião com o dono."
 
 ## Dados e segurança
-- O conector **have-gestor** (`https://have-gestor-api-suportegestor-3031.vercel.app/mcp`) é operado pela Have, usa OAuth com o login do Have Gestor e **lê** os dados da empresa sem poder alterá-los: as consultas de escrita são bloqueadas no banco, com limite de 500 linhas e 30 segundos por consulta. A única gravação é `salvar_analise`, que guarda o texto de uma análise pronta no Have Gestor (tela Análises da IA), separado dos dados da empresa.
+- O conector **have-gestor** (`https://have-gestor-api-suportegestor-3031.vercel.app/mcp`) é operado pela Have, usa OAuth com o login do Have Gestor e **lê** os dados da empresa sem poder alterá-los: as consultas de escrita são bloqueadas no banco, com limite de 500 linhas e 30 segundos por consulta. A única gravação é `salvar_analise`, que guarda o texto de uma análise pronta no Have Gestor (tela Análises da IA), separado dos dados da empresa. A análise completa de cliente, o diagnóstico e a rotina diária são salvos automaticamente; para não salvar, basta dizer no pedido.
 - Cada conexão vê somente a empresa do usuário que fez login. O administrador da empresa pode ver e revogar conexões no Have Gestor (Configurações → Conectar IA), e toda consulta fica registrada em log de auditoria.
 - O plugin não guarda dados, não envia dados para outros serviços além do conector declarado e não executa código local. Skills, agentes e comandos são apenas instruções em texto.
 

@@ -3,7 +3,7 @@ name: have-fluxo-caixa
 description: Análise de fluxo de caixa no Have Gestor — saldo e movimentação diária da planilha de fluxo de caixa do cliente, contas a pagar por vencimento, parcelas de compras a vencer e recebimentos projetados das vendas. Use quando o consultor perguntar sobre caixa, saldo, capital de giro, contas a pagar, vencimentos, recebíveis ou "vai faltar dinheiro?".
 ---
 
-> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para a skill `have-analise-cliente`, completa e salva no Have Gestor.
 
 # Fluxo de caixa
 
@@ -27,6 +27,20 @@ WHERE a.papel = 'unidade' AND li.ativa AND li.tipo IN ('entrada','saida')
 GROUP BY 1,2,3 ORDER BY 1,2,3;
 ```
 Maiores saídas: agrupe por `li.rotulo` e ordene pelo valor.
+
+### Dinheiro entre empresas do grupo (obrigatório com 2 ou mais unidades)
+Toda entrada que uma unidade recebe de outra precisa da **saída igual** na outra, no mesmo mês. Sem o par, o dinheiro está contado duas vezes. Ache as linhas pelo nome da outra unidade no `rotulo` (use os nomes das abas e de `subempresas`) e compare mês a mês, 3 meses realizados e a projeção:
+```sql
+SELECT a.titulo AS unidade, li.rotulo, li.tipo, date_trunc('month', l.data)::date AS mes, ROUND(SUM(l.valor)) AS valor
+FROM fc_lancamentos l JOIN fc_linhas li ON li.id = l.linha_id JOIN fc_abas a ON a.id = li.aba_id
+WHERE a.papel = 'unidade' AND li.tipo IN ('entrada','saida')
+  AND (li.rotulo ILIKE '%transfer%' OR li.rotulo ILIKE '%<nome da outra unidade>%')
+  AND l.data >= date_trunc('month', CURRENT_DATE) - INTERVAL '3 months' AND l.data < CURRENT_DATE + 90
+GROUP BY 1,2,3,4 ORDER BY 1,2,4;
+```
+- **Pares batem no realizado e somem na projeção:** a entrada projetada não tem origem. Tire-a do saldo do grupo, mostre o saldo com e sem ela e ponha a correção da planilha no plano da semana. É inferência: escreva "provavelmente" e confirme com o cliente.
+- Nenhuma opção de caixa pode usar o saldo de uma unidade formado por entrada sem origem.
+- Se uma análise anterior recomendou usar esse dinheiro, diga na primeira linha do cartão que aquela recomendação não vale mais.
 
 ## 2. Contas a pagar
 - Em aberto: `situacao <> 'baixado'`, valor = `saldo`. `empresa` = nome da unidade.

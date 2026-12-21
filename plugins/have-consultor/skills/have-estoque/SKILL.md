@@ -3,7 +3,7 @@ name: have-estoque
 description: Análise de estoque no Have Gestor — valor do estoque, cobertura em dias, ruptura, excesso, produtos parados (sem venda), estoque por curva ABC, por unidade e histórico mensal. Use quando o consultor perguntar sobre estoque, capital parado, cobertura, giro, ruptura, excesso ou produtos encalhados.
 ---
 
-> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para o Edson (`agente-gestor`), no modo completo e salvo no Have Gestor.
+> Esta skill é para pergunta de **uma área**. Pedido geral sobre o cliente ("analisa a X", "como está a X") vai para a skill `have-analise-cliente`, completa e salva no Have Gestor.
 
 # Estoque
 
@@ -19,6 +19,7 @@ Leia antes `have-dados`.
 - `estoque_consolidado` e `estoque_snapshot_diario` têm uma linha por **SKU × origem × apelido**. Quando a empresa configura espelhamento, o motor já deduplica; mas se os totais por apelido saírem **quase idênticos**, mencione a possibilidade de o mesmo estoque físico aparecer em mais de uma unidade e peça ao consultor para confirmar antes de chamar tudo de "capital parado".
 - `ponto_pedido.estoque_atual` (estoque usado pelo motor de compras) pode ser menor que o consolidado: diga qual base usou.
 - **Kits sem cadastro:** se `sku_kits` está vazio e há SKUs do mesmo produto com quantidades proporcionais (avulso 24.385, "kit 2" 12.192), o mesmo estoque físico está contado em cada kit. Conte o físico uma vez (o item avulso), mostre o valor inflado à parte e recomende cadastrar os kits.
+- **Saldo-padrão:** quantidade redonda e repetida (100, 500, 1.000, 9.999) em muitos SKUs do mesmo depósito costuma ser cadastro, não contagem. Vale para excesso **e para ruptura**: um item com 520 un, das quais 480 vieram de um saldo que começou em 500, pode ter só 40 un reais. Confira no `estoque_snapshot_diario` dos últimos 30 dias, por origem: o saldo começou num número redondo? A baixa acompanha a venda? Na dúvida, mostre os dias até zerar **com e sem** esse saldo, use o menor para o prazo da reposição e peça a contagem física.
 - Origens como Descarte, Manutenção, Troca de Caixa não são estoque vendável: mostre à parte.
 
 ## Consultas

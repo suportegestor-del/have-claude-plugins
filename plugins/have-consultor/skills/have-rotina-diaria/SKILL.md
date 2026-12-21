@@ -1,6 +1,6 @@
 ---
 name: have-rotina-diaria
-description: Rotina diária automática da Have — lê a agenda do dia, acha as reuniões com clientes do Have Gestor, prepara cada reunião (3 números, 1 alerta, 2 perguntas), guarda cada análise no Have Gestor e monta um painel que se lê em 10 segundos; ao longo do dia, só avisa quando algo sai da linha. Use quando pedirem "rotina Have", "rotina diária", "prepara minhas reuniões", "briefing da manhã", "o que tenho hoje com clientes", em tarefas agendadas (Claude Duet, tarefas recorrentes) ou quando o pedido for só "rode a rotina". Também para pedidos gerais sobre um cliente ("analisa a <cliente>", "como está a <cliente>"): modo uma reunião, completo e salvo.
+description: Rotina diária automática da Have — lê a agenda do dia, acha as reuniões com clientes do Have Gestor, prepara cada reunião (3 números, 1 alerta, 2 perguntas), guarda cada análise no Have Gestor e monta um painel que se lê em 10 segundos; ao longo do dia, só avisa quando algo sai da linha. Use quando pedirem "rotina Have", "rotina diária", "prepara minhas reuniões", "briefing da manhã", "o que tenho hoje com clientes", em tarefas agendadas (Claude Duet, tarefas recorrentes) ou quando o pedido for só "rode a rotina". Para um cliente só ("analisa a <cliente>"), use have-analise-cliente.
 ---
 
 # Rotina diária Have
@@ -9,7 +9,7 @@ Feita para rodar **sozinha**, numa tarefa agendada (ex.: Claude Duet, todo dia �
 
 Leia antes `have-dados` e `have-ficha-edson`. Regras de cada área: `have-estoque`, `have-giro`, `have-margem`, `have-vendas`, `have-sop`, `have-compras`. Reuniões do cliente no Notion: `have-reunioes`.
 
-**Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver (claude.ai, Duet sem subagentes), faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
+**Quem comanda é o agente gestor "Edson"** (`agente-gestor`): ele escolhe os especialistas de cada cliente, confere os laudos e manda cavar mais quando algo não fecha. Onde houver subagentes, rode o `agente-gestor` e deixe que ele chame os especialistas. Onde não houver ou eles não carregarem (claude.ai, Duet sem subagentes), siga a lista de execução da `have-analise-cliente` para cada cliente: faça você o papel do Edson, seguindo o arquivo do `agente-gestor` passo a passo e fazendo cada especialista em sequência com a skill da área.
 
 ## Modo
 - **Manhã** (antes da primeira reunião ou quando pedirem o briefing): passos 1 a 7, entrega completa, com o Edson comandando a equipe no passo 4.

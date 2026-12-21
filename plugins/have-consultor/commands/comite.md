@@ -5,7 +5,7 @@ argument-hint: "[cliente ou id da análise]"
 
 Use o agente `agente-comite` (ou, se não houver subagentes, as skills `have-comite`, `have-ficha-edson` e `have-dados`) sobre: $ARGUMENTS
 
-- Nome do cliente: use a análise mais recente dele no Have Gestor (`listar_analises`). Se não houver análise dos últimos 7 dias, rode antes o Edson (`agente-gestor`, modo uma reunião) e depois o comitê.
+- Nome do cliente: use a análise mais recente dele no Have Gestor (`listar_analises`). Se não houver análise dos últimos 7 dias, siga a skill `have-analise-cliente`, que já inclui o comitê.
 - Id de análise: use essa análise.
 - Vazio: use a análise desta conversa.
 
